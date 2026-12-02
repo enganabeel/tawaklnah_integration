@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="pmi_project_management.Dashboard">
+        <div class="o_action o_pmi_dashboard overflow-auto">
+            <div class="o_pmi_header">
+                <h3 class="m-0">Project Portfolio Dashboard</h3>
+                <div class="o_pmi_filters">
+                    <select class="form-select form-select-sm" t-on-change="(ev) => this.onFilter(ev, 'portfolio_id')">
+                        <option value="">All portfolios</option>
+                        <t t-if="state.data">
+                            <t t-foreach="state.data.portfolios" t-as="pf" t-key="pf.id">
+                                <option t-att-value="pf.id" t-esc="pf.name"/>
+                            </t>
+                        </t>
+                    </select>
+                    <select class="form-select form-select-sm" t-on-change="(ev) => this.onFilter(ev, 'phase')">
+                        <option value="">All phases</option>
+                        <option value="initiating">Initiating</option>
+                        <option value="planning">Planning</option>
+                        <option value="executing">Executing</option>
+                        <option value="monitoring">Monitoring &amp; Controlling</option>
+                        <option value="closing">Closing</option>
+                    </select>
+                    <label class="form-check form-switch m-0 d-flex align-items-center gap-2">
+                        <input type="checkbox" class="form-check-input" t-att-checked="state.filters.only_open" t-on-change="toggleOpen"/>
+                        <span>Active only</span>
+                    </label>
+                    <button class="btn btn-sm btn-secondary" t-on-click="load"><i class="fa fa-refresh"/></button>
+                </div>
+            </div>
+            <t t-if="state.loading"><div class="text-center text-muted p-5"><i class="fa fa-spinner fa-spin fa-2x"/></div></t>
+            <t t-else="">
+                <t t-set="d" t-value="state.data"/>
+                <!-- KPIs -->
+                <div class="o_pmi_kpis">
+                    <div class="o_pmi_kpi" style="--c:#2c6fbb" t-on-click="() => this.open('project.project', 'Projects', [], [[false, 'kanban'], [false, 'list'], [false, 'form']])">
+                        <div class="o_pmi_kpi_label">Projects</div>
+                        <div class="o_pmi_kpi_value" t-esc="d.counts.projects"/>
+                        <div class="o_pmi_kpi_sub"><t t-esc="d.counts.portfolios"/> <span>portfolios</span> · <t t-esc="d.counts.programs"/> <span>programs</span></div>
+                    </div>
+                    <div class="o_pmi_kpi" style="--c:#4b5fa8">
+                        <div class="o_pmi_kpi_label">Total Budget (BAC)</div>
+                        <div class="o_pmi_kpi_value o_small" t-esc="money(d.finance.bac)"/>
+                        <div class="o_pmi_kpi_sub">EAC <t t-esc="money(d.finance.eac)"/></div>
+                    </div>
+                    <div class="o_pmi_kpi" style="--c:#8a5aa8" t-on-click="() => this.open('pmi.cost', 'Actual Costs', [['state', '=', 'confirmed']], [[false, 'list'], [false, 'pivot'], [false, 'graph'], [false, 'form']])">
+                        <div class="o_pmi_kpi_label">Actual Cost (AC)</div>
+                        <div class="o_pmi_kpi_value o_small" t-esc="money(d.finance.ac)"/>
+                        <div class="o_pmi_kpi_sub">EV <t t-esc="money(d.finance.ev)"/></div>
+                    </div>
+                    <div class="o_pmi_kpi" t-attf-style="--c:#{d.finance.cpi >= 0.95 ? '#2e9e5b' : d.finance.cpi >= 0.8 ? '#e0a100' : '#d64545'}">
+                        <div class="o_pmi_kpi_label">Cost Performance (CPI)</div>
+                        <div class="o_pmi_kpi_value" t-esc="d.finance.cpi.toFixed(2)"/>
+                        <div class="o_pmi_kpi_sub">EV / AC</div>
+                    </div>
+                    <div class="o_pmi_kpi" t-attf-style="--c:#{d.finance.spi >= 0.95 ? '#2e9e5b' : d.finance.spi >= 0.8 ? '#e0a100' : '#d64545'}">
+                        <div class="o_pmi_kpi_label">Schedule Performance (SPI)</div>
+                        <div class="o_pmi_kpi_value" t-esc="d.finance.spi.toFixed(2)"/>
+                        <div class="o_pmi_kpi_sub">EV / PV</div>
+                    </div>
+                    <div class="o_pmi_kpi" style="--c:#d64545" t-on-click="() => this.openAlert('high_risks')">
+                        <div class="o_pmi_kpi_label">Open Risks</div>
+                        <div class="o_pmi_kpi_value" t-esc="d.risks.open"/>
+                        <div class="o_pmi_kpi_sub"><t t-esc="d.risks.levels.high + d.risks.levels.extreme"/> <span>high / extreme</span></div>
+                    </div>
+                </div>
+
+                <!-- alerts -->
+                <div class="o_pmi_alerts">
+                    
+                    <t t-foreach="alertDefs" t-as="a" t-key="a[0]">
+                        <div t-attf-class="o_pmi_alert #{d.alerts[a[0]] ? 'o_pmi_alert_on' : ''}" t-on-click="() => this.openAlert(a[0])">
+                            <i t-attf-class="fa #{a[2]}"/>
+                            <span class="o_pmi_alert_n" t-esc="d.alerts[a[0]]"/>
+                            <span class="o_pmi_alert_t" t-esc="a[1]"/>
+                        </div>
+                    </t>
+                </div>
+
+                <div class="o_pmi_grid">
+                    <!-- phases -->
+                    <div class="o_pmi_card">
+                        <div class="o_pmi_card_title">Projects by Process Group</div>
+                        <t t-foreach="phaseRows" t-as="row" t-key="row.key">
+                            <div class="o_pmi_row">
+                                <div class="o_pmi_row_label" t-esc="row.label"/>
+                                <div class="o_pmi_track"><div class="o_pmi_fill" t-att-style="'width:' + row.pct + '%'"/></div>
+                                <div class="o_pmi_row_value" t-esc="row.count"/>
+                            </div>
+                        </t>
+                    </div>
+                    <!-- health -->
+                    <div class="o_pmi_card">
+                        <div class="o_pmi_card_title">Portfolio Health</div>
+                        <div class="o_pmi_donut_wrap">
+                            <div class="o_pmi_donut" t-att-style="'background:' + healthSlices.gradient"><div class="o_pmi_donut_hole"><t t-esc="d.counts.projects"/></div></div>
+                            <div>
+                                <t t-foreach="healthSlices.items" t-as="it" t-key="it.key">
+                                    <div class="o_pmi_legend"><span class="o_pmi_dot" t-att-style="'background:' + it.color"/><span t-esc="it.label"/> <b t-esc="it.count"/></div>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- heat map -->
+                    <div class="o_pmi_card">
+                        <div class="o_pmi_card_title">Risk Heat Map (Probability × Impact)</div>
+                        <div class="o_pmi_heat" dir="ltr">
+                            <t t-foreach="heatmap" t-as="row" t-key="row.p">
+                                <div class="o_pmi_heat_row">
+                                    <div class="o_pmi_heat_axis" t-esc="row.p"/>
+                                    <t t-foreach="row.cells" t-as="c" t-key="c.i">
+                                        <div class="o_pmi_heat_cell" t-att-style="'background:' + c.color + (c.count ? '' : ';opacity:.35')"><t t-if="c.count" t-esc="c.count"/></div>
+                                    </t>
+                                </div>
+                            </t>
+                            <div class="o_pmi_heat_row"><div class="o_pmi_heat_axis"/><t t-foreach="[1,2,3,4,5]" t-as="i" t-key="i"><div class="o_pmi_heat_axis" t-esc="i"/></t></div>
+                        </div>
+                        <div class="text-muted small mt-1">Rows: probability · Columns: impact</div>
+                    </div>
+                    <!-- cost trend -->
+                    <div class="o_pmi_card">
+                        <div class="o_pmi_card_title">Monthly Actual Cost (6 months)</div>
+                        <svg t-att-viewBox="'0 0 ' + trend.w + ' ' + trend.h" class="o_pmi_svg" dir="ltr">
+                            <t t-foreach="trend.bars" t-as="b" t-key="b_index">
+                                <rect t-att-x="b.x" t-att-y="b.y" t-att-width="b.w" t-att-height="b.h" rx="3" fill="#2c6fbb"/>
+                                <text t-att-x="b.x + b.w / 2" t-att-y="trend.h - 6" text-anchor="middle" font-size="10" fill="#6b7280" t-esc="b.label"/>
+                            </t>
+                        </svg>
+                    </div>
+                    <!-- categories -->
+                    <div class="o_pmi_card">
+                        <div class="o_pmi_card_title">Actual Cost by Category</div>
+                        <t t-if="!categoryRows.length"><div class="text-muted">No data</div></t>
+                        <t t-foreach="categoryRows" t-as="row" t-key="row.key">
+                            <div class="o_pmi_row">
+                                <div class="o_pmi_row_label" t-esc="row.label"/>
+                                <div class="o_pmi_track"><div class="o_pmi_fill" t-att-style="'background:#8a5aa8;width:' + row.pct + '%'"/></div>
+                                <div class="o_pmi_row_value" t-esc="money(row.value)"/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- projects table -->
+                <div class="o_pmi_card mt-3">
+                    <div class="o_pmi_card_title">Projects Overview (worst health first)</div>
+                    <table class="table table-sm o_pmi_table">
+                        <thead><tr>
+                            <th>Project</th><th>Manager</th><th>Phase</th><th class="text-center">Health</th>
+                            <th style="width:22%">Progress (actual vs planned)</th><th class="text-end">Budget</th><th class="text-end">Actual</th>
+                            <th class="text-center">CPI</th><th class="text-center">SPI</th>
+                        </tr></thead>
+                        <tbody>
+                            <tr t-foreach="d.projects" t-as="p" t-key="p.id" class="o_pmi_clickable" t-on-click="() => this.openProject(p.id)">
+                                <td class="fw-bold" t-esc="p.name"/>
+                                <td t-esc="p.manager"/>
+                                <td t-esc="p.phase_label"/>
+                                <td class="text-center"><span class="o_pmi_dot" t-att-style="'background:' + healthColor(p.health)"/></td>
+                                <td>
+                                    <div class="o_pmi_track o_pmi_progress">
+                                        <div class="o_pmi_fill" t-att-style="'width:' + p.progress + '%'"/>
+                                        <div class="o_pmi_planned_mark" t-att-style="'left:' + p.planned + '%'" dir="ltr"/>
+                                    </div>
+                                    <small class="text-muted"><t t-esc="p.progress"/>% / <t t-esc="p.planned"/>%</small>
+                                </td>
+                                <td class="text-end" t-esc="money(p.bac)"/>
+                                <td class="text-end" t-esc="money(p.ac)"/>
+                                <td t-attf-class="text-center fw-bold #{perfClass(p.cpi)}" t-esc="p.cpi.toFixed(2)"/>
+                                <td t-attf-class="text-center fw-bold #{perfClass(p.spi)}" t-esc="p.spi.toFixed(2)"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

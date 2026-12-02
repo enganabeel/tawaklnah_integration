@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="pmi_project_management.Gantt">
+        <div class="o_action o_pmi_gantt">
+            <div class="o_pmi_gantt_bar_top">
+                <select class="form-select form-select-sm" t-on-change="onProject">
+                    <option value="">All active projects</option>
+                    <t t-foreach="state.projects" t-as="p" t-key="p.id"><option t-att-value="p.id" t-esc="p.name"/></t>
+                </select>
+                <div class="btn-group btn-group-sm">
+                    <button t-attf-class="btn #{state.zoom === 'week' ? 'btn-primary' : 'btn-secondary'}" t-on-click="() => this.setZoom('week')">Week</button>
+                    <button t-attf-class="btn #{state.zoom === 'month' ? 'btn-primary' : 'btn-secondary'}" t-on-click="() => this.setZoom('month')">Month</button>
+                    <button t-attf-class="btn #{state.zoom === 'quarter' ? 'btn-primary' : 'btn-secondary'}" t-on-click="() => this.setZoom('quarter')">Quarter</button>
+                </div>
+                <button class="btn btn-sm btn-secondary" t-on-click="load"><i class="fa fa-refresh"/></button>
+                <div class="o_pmi_gantt_legend">
+                    <span><i style="background:#2c6fbb"/>Progress</span>
+                    <span><i style="background:#d64545"/>Late</span>
+                    <span><i style="background:#6b7280"/>Baseline</span>
+                    <span><i style="background:#e0a100"/>Milestone</span>
+                    <span class="text-muted">Drag a bar to reschedule · drag its end to resize</span>
+                </div>
+            </div>
+            <t t-if="state.loading"><div class="text-center text-muted p-5"><i class="fa fa-spinner fa-spin fa-2x"/></div></t>
+            <t t-elif="!state.rows.length"><div class="text-center text-muted p-5">No scheduled tasks yet. Set planned start and finish dates on tasks to see them here.</div></t>
+            <div t-else="" class="o_pmi_gantt_body">
+                <div class="o_pmi_gantt_content">
+                    <div class="o_pmi_gantt_names">
+                        <div class="o_pmi_gantt_head">Work Breakdown Structure</div>
+                        <t t-foreach="state.rows" t-as="r" t-key="r.id">
+                            <div t-attf-class="o_pmi_gantt_name #{r.type === 'project' ? 'o_project' : ''}" t-att-style="'padding-inline-start:' + (8 + r.level * 16) + 'px'" t-on-click="() => this.openRow(r)" t-att-title="r.name">
+                                <i t-if="r.type === 'project'" class="fa fa-folder-open"/>
+                                <i t-elif="r.type === 'milestone'" class="fa fa-flag" style="color:#e0a100"/>
+                                <i t-elif="r.closed" class="fa fa-check-circle" style="color:#2e9e5b"/>
+                                <span t-esc="r.name"/>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="o_pmi_gantt_canvas" dir="ltr" t-att-style="'width:' + width + 'px'">
+                        <div class="o_pmi_gantt_headcanvas">
+                            <t t-foreach="monthTicks" t-as="t" t-key="t_index"><div class="o_pmi_gantt_tick o_month" t-att-style="'left:' + t.left + 'px'" t-esc="t.label"/></t>
+                            <t t-foreach="weekTicks" t-as="t" t-key="t_index"><div class="o_pmi_gantt_tick o_week" t-att-style="'left:' + t.left + 'px'" t-esc="t.label"/></t>
+                        </div>
+                        <t t-foreach="weekTicks" t-as="t" t-key="t_index"><div class="o_pmi_gantt_gridline" t-att-style="'left:' + t.left + 'px'"/></t>
+                        <div class="o_pmi_gantt_today" t-att-style="'left:' + todayX + 'px'"/>
+                        <svg class="o_pmi_gantt_deps" t-att-width="width" t-att-height="canvasHeight">
+                            <t t-foreach="deps" t-as="d" t-key="d_index"><path t-att-d="d" fill="none" stroke="#6b7280" stroke-width="1.2"/></t>
+                        </svg>
+                        <t t-foreach="state.rows" t-as="r" t-key="r.id">
+                            <div class="o_pmi_gantt_row">
+                                <t t-if="r.type === 'milestone' and r.s">
+                                    <div t-attf-class="o_pmi_gantt_ms #{r.state === 'achieved' ? 'o_achieved' : r.state === 'missed' ? 'o_missed' : ''}" t-att-style="'left:' + (x(r.s) - 8) + 'px'" t-att-title="r.name"/>
+                                </t>
+                                <t t-elif="r.s and r.e">
+                                    <div t-attf-class="o_pmi_gantt_bar #{r.type === 'project' ? 'o_project' : ''} #{r.closed ? 'o_done' : ''} #{r.late ? 'o_late' : ''}"
+                                         t-att-style="barStyle(r)" t-att-title="r.name + (r.users ? ' - ' + r.users : '') + ' (' + Math.round(r.progress) + '%)'"
+                                         t-on-mousedown="(ev) => this.startDrag(ev, r, 'move')">
+                                        <div class="o_fill" t-att-style="'width:' + Math.min(r.progress, 100) + '%'"/>
+                                        <div t-if="r.type === 'task' and !r.closed" class="o_handle" t-on-mousedown="(ev) => this.startDrag(ev, r, 'resize')"/>
+                                    </div>
+                                    <div t-if="r.bs and r.be" class="o_pmi_gantt_base" t-att-style="baseStyle(r)"/>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

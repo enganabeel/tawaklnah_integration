@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- client actions -->
+    <record id="action_pmi_dashboard" model="ir.actions.client">
+        <field name="name">PMI Dashboard</field>
+        <field name="tag">pmi_dashboard</field>
+    </record>
+    <record id="action_pmi_gantt" model="ir.actions.client">
+        <field name="name">Gantt Timeline</field>
+        <field name="tag">pmi_gantt</field>
+    </record>
+
+    <!-- projects -->
+    <record id="action_pmi_project" model="ir.actions.act_window">
+        <field name="name">Projects</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_g_phase': 1}</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Create your first project</p></field>
+    </record>
+
+    <!-- tasks / WBS -->
+    <record id="action_pmi_task" model="ir.actions.act_window">
+        <field name="name">All Tasks</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">list,kanban,form,calendar,pivot,graph</field>
+        <field name="domain">[('project_id', '!=', False)]</field>
+        
+    </record>
+
+    <!-- risk matrix (heat map) -->
+    <record id="action_pmi_risk_matrix" model="ir.actions.act_window">
+        <field name="name">Risk Matrix (Heat Map)</field>
+        <field name="res_model">pmi.risk</field>
+        <field name="view_mode">pivot,list,form</field>
+        <field name="domain">[('state', '!=', 'closed'), ('kind', '=', 'threat')]</field>
+    </record>
+    <record id="action_pmi_stakeholder_grid" model="ir.actions.act_window">
+        <field name="name">Stakeholder Power / Interest Grid</field>
+        <field name="res_model">pmi.stakeholder</field>
+        <field name="view_mode">pivot,list,form</field>
+    </record>
+
+    <!-- task form: schedule / WBS page -->
+    <record id="view_pmi_task_form" model="ir.ui.view">
+        <field name="name">project.task.pmi.form</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Schedule &amp; WBS" name="pmi_schedule" groups="pmi_project_management.group_pmi_user">
+                    <group>
+                        <group>
+                            <field name="pmi_wbs_code"/>
+                            <field name="pmi_start"/>
+                            <field name="pmi_end"/>
+                            <field name="pmi_percent" widget="progressbar"/>
+                            <field name="pmi_weight"/>
+                        </group>
+                        <group>
+                            <field name="pmi_base_start"/>
+                            <field name="pmi_base_end"/>
+                            <field name="pmi_variance_days"/>
+                            <field name="pmi_progress" widget="progressbar"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_pmi_task_search" model="ir.ui.view">
+        <field name="name">project.task.pmi.search</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="pmi_wbs_code"/>
+                <filter name="pmi_late" string="Behind Schedule"
+                        domain="[('is_closed', '=', False), ('pmi_end', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- cron -->
+    <record id="cron_pmi_daily" model="ir.cron">
+        <field name="name">PMI: daily health refresh and EVM snapshots</field>
+        <field name="model_id" ref="project.model_project_project"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_pmi_daily()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

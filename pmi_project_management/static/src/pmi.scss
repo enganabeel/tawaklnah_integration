@@ -1,0 +1,89 @@
+// ---------------------------------------------------------------- PMI dashboard
+.o_pmi_dashboard {
+    background: var(--body-bg, #f4f5f7);
+    padding: 16px;
+    height: 100%;
+
+    .o_pmi_header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .o_pmi_filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; select { width: auto; min-width: 150px; } }
+
+    .o_pmi_kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .o_pmi_kpi {
+        background: var(--o-view-background-color, #fff); border: 1px solid rgba(0,0,0,.08); border-inline-start: 5px solid var(--c);
+        border-radius: 8px; padding: 12px 14px; cursor: pointer; transition: box-shadow .15s;
+        &:hover { box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+        .o_pmi_kpi_label { font-size: 13px; color: #6b7280; }
+        .o_pmi_kpi_value { font-size: 30px; font-weight: 700; line-height: 1.25; color: var(--c); &.o_small { font-size: 22px; padding: 4px 0; } }
+        .o_pmi_kpi_sub { font-size: 12px; color: #6b7280; }
+    }
+
+    .o_pmi_alerts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .o_pmi_alert {
+        display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 13px;
+        background: var(--o-view-background-color, #fff); border: 1px solid rgba(0,0,0,.1); color: #6b7280;
+        .o_pmi_alert_n { font-weight: 700; }
+        &.o_pmi_alert_on { color: #b4281e; border-color: #e8a29c; background: #fdf0ee; }
+    }
+
+    .o_pmi_grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px; }
+    .o_pmi_card { background: var(--o-view-background-color, #fff); border: 1px solid rgba(0,0,0,.08); border-radius: 8px; padding: 14px 16px; }
+    .o_pmi_card_title { font-weight: 600; margin-bottom: 12px; }
+    .o_pmi_row { display: grid; grid-template-columns: minmax(110px, 40%) 1fr auto; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .o_pmi_row_label { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .o_pmi_row_value { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .o_pmi_track { position: relative; background: rgba(0,0,0,.08); border-radius: 6px; height: 12px; overflow: hidden; }
+    .o_pmi_track.o_pmi_progress { overflow: visible; margin-bottom: 2px; }
+    .o_pmi_fill { height: 100%; border-radius: 6px; background: #2c6fbb; }
+    .o_pmi_planned_mark { position: absolute; top: -3px; width: 3px; height: 18px; background: #1f2937; border-radius: 2px; }
+    .o_pmi_dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-inline-end: 6px; vertical-align: middle; }
+    .o_pmi_legend { margin: 6px 0; font-size: 14px; }
+
+    .o_pmi_donut_wrap { display: flex; align-items: center; gap: 24px; }
+    .o_pmi_donut { width: 130px; height: 130px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+    .o_pmi_donut_hole { width: 80px; height: 80px; border-radius: 50%; background: var(--o-view-background-color, #fff); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 700; }
+
+    .o_pmi_heat { display: inline-block; }
+    .o_pmi_heat_row { display: flex; gap: 3px; margin-bottom: 3px; }
+    .o_pmi_heat_axis { width: 46px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #6b7280; }
+    .o_pmi_heat_row .o_pmi_heat_axis:first-child { width: 24px; }
+    .o_pmi_heat_cell { width: 46px; height: 38px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; }
+
+    .o_pmi_svg { width: 100%; height: auto; }
+    .o_pmi_table { th { font-size: 12px; color: #6b7280; font-weight: 600; } td { vertical-align: middle; } }
+    .o_pmi_clickable { cursor: pointer; &:hover { background: rgba(44,111,187,.07); } }
+}
+
+// ---------------------------------------------------------------- Gantt
+.o_pmi_gantt {
+    height: 100%; display: flex; flex-direction: column; background: var(--o-view-background-color, #fff);
+    .o_pmi_gantt_bar_top { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid rgba(0,0,0,.1); flex-wrap: wrap; select { width: auto; min-width: 200px; } }
+    .o_pmi_gantt_legend { font-size: 12px; color: #6b7280; display: flex; gap: 12px; margin-inline-start: auto; align-items: center; }
+    .o_pmi_gantt_legend i { display: inline-block; width: 14px; height: 8px; border-radius: 2px; margin-inline-end: 4px; }
+    .o_pmi_gantt_body { flex: 1; overflow: auto; position: relative; }
+    .o_pmi_gantt_content { display: flex; min-height: 100%; }
+    .o_pmi_gantt_names { width: 300px; flex: none; position: sticky; inset-inline-start: 0; z-index: 6; background: var(--o-view-background-color, #fff); border-inline-end: 1px solid rgba(0,0,0,.15); }
+    .o_pmi_gantt_head { height: 48px; position: sticky; top: 0; z-index: 7; border-bottom: 1px solid rgba(0,0,0,.12); background: #f3f4f6; display: flex; align-items: flex-end; padding: 0 8px 4px; font-weight: 600; font-size: 12px; color: #6b7280; }
+    .o_pmi_gantt_name { height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-bottom: 1px solid rgba(0,0,0,.05); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+        &:hover { background: rgba(44,111,187,.07); }
+        &.o_project { font-weight: 700; background: rgba(0,0,0,.04); }
+    }
+    .o_pmi_gantt_canvas { position: relative; flex: none; }
+    .o_pmi_gantt_headcanvas { position: sticky; top: 0; z-index: 5; height: 48px; background: #f3f4f6; border-bottom: 1px solid rgba(0,0,0,.12); }
+    .o_pmi_gantt_tick { position: absolute; font-size: 11px; color: #6b7280; padding: 3px 4px; border-inline-start: 1px solid rgba(0,0,0,.12); white-space: nowrap; height: 24px; }
+    .o_pmi_gantt_tick.o_month { top: 0; font-weight: 600; }
+    .o_pmi_gantt_tick.o_week { top: 24px; }
+    .o_pmi_gantt_row { position: relative; height: 32px; border-bottom: 1px solid rgba(0,0,0,.05); }
+    .o_pmi_gantt_gridline { position: absolute; top: 48px; bottom: 0; width: 1px; background: rgba(0,0,0,.05); }
+    .o_pmi_gantt_today { position: absolute; top: 0; bottom: 0; width: 2px; background: #d64545; z-index: 3; opacity: .8; }
+    .o_pmi_gantt_bar { position: absolute; top: 7px; height: 18px; border-radius: 4px; background: #9db8e0; overflow: hidden; cursor: grab; z-index: 2;
+        .o_fill { height: 100%; background: #2c6fbb; }
+        &.o_late { background: #f0b3ae; .o_fill { background: #d64545; } }
+        &.o_done { background: #b7dfc7; .o_fill { background: #2e9e5b; } cursor: default; }
+        &.o_project { top: 10px; height: 12px; background: #c7ccd4; cursor: default; .o_fill { background: #4b5563; } }
+        .o_handle { position: absolute; top: 0; bottom: 0; width: 7px; cursor: ew-resize; right: 0; }
+    }
+    .o_pmi_gantt_base { position: absolute; top: 26px; height: 4px; border-radius: 2px; background: #6b7280; opacity: .7; z-index: 1; }
+    .o_pmi_gantt_ms { position: absolute; top: 8px; width: 16px; height: 16px; transform: rotate(45deg); background: #e0a100; z-index: 2; border-radius: 2px;
+        &.o_achieved { background: #2e9e5b; } &.o_missed { background: #d64545; } }
+    svg.o_pmi_gantt_deps { position: absolute; left: 0; top: 48px; pointer-events: none; z-index: 1; }
+}

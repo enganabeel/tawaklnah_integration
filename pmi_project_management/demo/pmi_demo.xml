@@ -1,0 +1,2460 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="demo_pt_ministry" model="res.partner">
+        <field name="name">وزارة الاتصالات - إدارة التحول الرقمي</field>
+        <field name="is_company" eval="True"/>
+    </record>
+    <record id="demo_pt_finance" model="res.partner">
+        <field name="name">الإدارة المالية</field>
+        <field name="is_company" eval="True"/>
+    </record>
+    <record id="demo_pt_it" model="res.partner">
+        <field name="name">إدارة تقنية المعلومات</field>
+        <field name="is_company" eval="True"/>
+    </record>
+    <record id="demo_pt_ceo" model="res.partner">
+        <field name="name">الرئيس التنفيذي</field>
+        <field name="is_company" eval="True"/>
+    </record>
+    <record id="demo_pt_users" model="res.partner">
+        <field name="name">ممثل المستفيدين</field>
+        <field name="is_company" eval="True"/>
+    </record>
+    <record id="demo_pt_vendor1" model="res.partner">
+        <field name="name">شركة الأفق للحلول التقنية</field>
+        <field name="is_company" eval="True"/>
+    </record>
+    <record id="demo_pt_vendor2" model="res.partner">
+        <field name="name">مجموعة الريادة للأنظمة</field>
+        <field name="is_company" eval="True"/>
+    </record>
+    <record id="demo_pt_vendor3" model="res.partner">
+        <field name="name">شركة السحاب للاستضافة</field>
+        <field name="is_company" eval="True"/>
+    </record>
+    <record id="demo_emp1" model="hr.employee">
+        <field name="name">أحمد المطيري</field>
+    </record>
+    <record id="demo_emp2" model="hr.employee">
+        <field name="name">سارة العتيبي</field>
+    </record>
+    <record id="demo_emp3" model="hr.employee">
+        <field name="name">خالد الشمري</field>
+    </record>
+    <record id="demo_emp4" model="hr.employee">
+        <field name="name">نورة القحطاني</field>
+    </record>
+    <record id="demo_emp5" model="hr.employee">
+        <field name="name">محمد الحربي</field>
+    </record>
+    <record id="demo_emp6" model="hr.employee">
+        <field name="name">ليلى الدوسري</field>
+    </record>
+    <record id="demo_dep_it" model="hr.department">
+        <field name="name">إدارة تقنية المعلومات</field>
+    </record>
+    <record id="demo_dep_pmo" model="hr.department">
+        <field name="name">مكتب إدارة المشاريع</field>
+    </record>
+    <record id="demo_role_sponsor" model="pmi.stakeholder.role">
+        <field name="name">راعي المشروع</field>
+    </record>
+    <record id="demo_role_user" model="pmi.stakeholder.role">
+        <field name="name">مستخدم رئيسي</field>
+    </record>
+    <record id="demo_role_vendor" model="pmi.stakeholder.role">
+        <field name="name">مورد</field>
+    </record>
+    <record id="demo_role_reg" model="pmi.stakeholder.role">
+        <field name="name">جهة تنظيمية</field>
+    </record>
+    <record id="demo_ct_fixed" model="pmi.contract.type">
+        <field name="name">عقد بسعر ثابت</field>
+    </record>
+    <record id="demo_ct_tm" model="pmi.contract.type">
+        <field name="name">عقد بالوقت والمواد</field>
+    </record>
+    <record id="demo_ct_fw" model="pmi.contract.type">
+        <field name="name">اتفاقية إطارية</field>
+    </record>
+    <record id="demo_rc_tech" model="pmi.risk.category">
+        <field name="name">تقني</field>
+    </record>
+    <record id="demo_rc_ext" model="pmi.risk.category">
+        <field name="name">خارجي</field>
+    </record>
+    <record id="demo_rc_org" model="pmi.risk.category">
+        <field name="name">تنظيمي</field>
+    </record>
+    <record id="demo_rc_pm" model="pmi.risk.category">
+        <field name="name">إدارة المشروع</field>
+    </record>
+    <record id="demo_pf" model="pmi.portfolio">
+        <field name="name">محفظة التحول الرقمي 2026</field>
+        <field name="manager_id" ref="base.user_admin"/>
+        <field name="state">active</field>
+        <field name="priority">3</field>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-200)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=300)).strftime('%Y-%m-%d')"/>
+        <field name="strategic_objective">رفع جودة الخدمات الرقمية وتحسين كفاءة العمليات</field>
+        <field name="description" type="html"><p>تضم المحفظة المشاريع الاستراتيجية للتحول الرقمي.</p></field>
+    </record>
+    <record id="demo_prg1" model="pmi.program">
+        <field name="name">برنامج الخدمات الرقمية</field>
+        <field name="portfolio_id" ref="demo_pf"/>
+        <field name="manager_id" ref="base.user_admin"/>
+        <field name="state">active</field>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-200)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="benefits" type="html"><p>تقليل زمن إنجاز المعاملات بنسبة 40٪</p></field>
+    </record>
+    <record id="demo_prg2" model="pmi.program">
+        <field name="name">برنامج البنية التقنية</field>
+        <field name="portfolio_id" ref="demo_pf"/>
+        <field name="manager_id" ref="base.user_demo"/>
+        <field name="state">active</field>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-100)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=300)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_ini1" model="pmi.initiative">
+        <field name="name">مبادرة تحسين تجربة المستفيد</field>
+        <field name="portfolio_id" ref="demo_pf"/>
+        <field name="program_id" ref="demo_prg1"/>
+        <field name="manager_id" ref="base.user_admin"/>
+        <field name="state">approved</field>
+        <field name="estimated_budget" eval="1500000"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-120)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=120)).strftime('%Y-%m-%d')"/>
+        <field name="objectives" type="html"><p>رفع رضا المستفيدين إلى 90٪</p></field>
+        <field name="benefits" type="html"><p>خدمات أسرع وأكثر شفافية</p></field>
+    </record>
+    <record id="demo_ini2" model="pmi.initiative">
+        <field name="name">مبادرة توحيد الأنظمة المؤسسية</field>
+        <field name="portfolio_id" ref="demo_pf"/>
+        <field name="program_id" ref="demo_prg2"/>
+        <field name="manager_id" ref="base.user_demo"/>
+        <field name="state">approved</field>
+        <field name="estimated_budget" eval="3000000"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-200)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="objectives" type="html"><p>نظام موحد للموارد المؤسسية</p></field>
+    </record>
+    <record id="demo_p1" model="project.project">
+        <field name="name">منصة الخدمات الإلكترونية للمستفيدين</field>
+        <field name="pmi_phase">executing</field>
+        <field name="pmi_priority">3</field>
+        <field name="portfolio_id" ref="demo_pf"/>
+        <field name="program_id" ref="demo_prg1"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="allow_task_dependencies" eval="True"/>
+        <field name="allow_milestones" eval="False"/>
+        <field name="pmi_scope_in">نطاق العمل يشمل التحليل والتصميم والتطوير والاختبار والتشغيل والتدريب.</field>
+        <field name="pmi_scope_out">لا يشمل المشروع شراء الأجهزة الطرفية للمستخدمين ولا الدعم بعد فترة الضمان.</field>
+        <field name="initiative_id" ref="demo_ini1"/>
+    </record>
+    <record id="demo_p2" model="project.project">
+        <field name="name">نظام تخطيط الموارد المؤسسية (ERP)</field>
+        <field name="pmi_phase">executing</field>
+        <field name="pmi_priority">2</field>
+        <field name="portfolio_id" ref="demo_pf"/>
+        <field name="program_id" ref="demo_prg2"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-150)).strftime('%Y-%m-%d')"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="allow_task_dependencies" eval="True"/>
+        <field name="allow_milestones" eval="False"/>
+        <field name="pmi_scope_in">نطاق العمل يشمل التحليل والتصميم والتطوير والاختبار والتشغيل والتدريب.</field>
+        <field name="pmi_scope_out">لا يشمل المشروع شراء الأجهزة الطرفية للمستخدمين ولا الدعم بعد فترة الضمان.</field>
+        <field name="initiative_id" ref="demo_ini2"/>
+    </record>
+    <record id="demo_p3" model="project.project">
+        <field name="name">مركز البيانات والاستضافة السحابية</field>
+        <field name="pmi_phase">planning</field>
+        <field name="pmi_priority">2</field>
+        <field name="portfolio_id" ref="demo_pf"/>
+        <field name="program_id" ref="demo_prg2"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="allow_task_dependencies" eval="True"/>
+        <field name="allow_milestones" eval="False"/>
+        <field name="pmi_scope_in">نطاق العمل يشمل التحليل والتصميم والتطوير والاختبار والتشغيل والتدريب.</field>
+        <field name="pmi_scope_out">لا يشمل المشروع شراء الأجهزة الطرفية للمستخدمين ولا الدعم بعد فترة الضمان.</field>
+    </record>
+    <record id="demo_p4" model="project.project">
+        <field name="name">تطبيق الجوال للخدمات الذاتية</field>
+        <field name="pmi_phase">initiating</field>
+        <field name="pmi_priority">1</field>
+        <field name="portfolio_id" ref="demo_pf"/>
+        <field name="program_id" ref="demo_prg1"/>
+        <field name="user_id" ref="base.user_demo"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=150)).strftime('%Y-%m-%d')"/>
+        <field name="allow_task_dependencies" eval="True"/>
+        <field name="allow_milestones" eval="False"/>
+        <field name="pmi_scope_in">نطاق العمل يشمل التحليل والتصميم والتطوير والاختبار والتشغيل والتدريب.</field>
+        <field name="pmi_scope_out">لا يشمل المشروع شراء الأجهزة الطرفية للمستخدمين ولا الدعم بعد فترة الضمان.</field>
+        <field name="initiative_id" ref="demo_ini1"/>
+    </record>
+    <record id="demo_p5" model="project.project">
+        <field name="name">مشروع الأرشفة الإلكترونية</field>
+        <field name="pmi_phase">closed</field>
+        <field name="pmi_priority">1</field>
+        <field name="portfolio_id" ref="demo_pf"/>
+        <field name="program_id" ref="demo_prg1"/>
+        <field name="user_id" ref="base.user_admin"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-300)).strftime('%Y-%m-%d')"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-30)).strftime('%Y-%m-%d')"/>
+        <field name="allow_task_dependencies" eval="True"/>
+        <field name="allow_milestones" eval="False"/>
+        <field name="pmi_scope_in">نطاق العمل يشمل التحليل والتصميم والتطوير والاختبار والتشغيل والتدريب.</field>
+        <field name="pmi_scope_out">لا يشمل المشروع شراء الأجهزة الطرفية للمستخدمين ولا الدعم بعد فترة الضمان.</field>
+    </record>
+    <record id="demo_st1" model="project.task.type">
+        <field name="name">جديد</field>
+        <field name="sequence" eval="1"/>
+        <field name="project_ids" eval="[(6, 0, [ref('demo_p1'), ref('demo_p2'), ref('demo_p3'), ref('demo_p4'), ref('demo_p5')])]"/>
+    </record>
+    <record id="demo_st2" model="project.task.type">
+        <field name="name">قيد التنفيذ</field>
+        <field name="sequence" eval="2"/>
+        <field name="project_ids" eval="[(6, 0, [ref('demo_p1'), ref('demo_p2'), ref('demo_p3'), ref('demo_p4'), ref('demo_p5')])]"/>
+    </record>
+    <record id="demo_st3" model="project.task.type">
+        <field name="name">مكتمل</field>
+        <field name="sequence" eval="3"/>
+        <field name="project_ids" eval="[(6, 0, [ref('demo_p1'), ref('demo_p2'), ref('demo_p3'), ref('demo_p4'), ref('demo_p5')])]"/>
+    </record>
+    <record id="demo_t_p1_a" model="project.task">
+        <field name="name">التحليل وجمع المتطلبات</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=-62)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="100"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st3"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=-62, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">1_done</field>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=-62)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_wbs_code">1</field>
+    </record>
+    <record id="demo_t_p1_b" model="project.task">
+        <field name="name">التصميم المعماري وتجربة المستخدم</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=-32)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="100"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st3"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=-32, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">1_done</field>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=-32)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_wbs_code">2</field>
+        <field name="depend_on_ids" eval="[(6, 0, [ref('demo_t_p1_a')])]"/>
+    </record>
+    <record id="demo_t_p1_c" model="project.task">
+        <field name="name">التطوير</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-30)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=22)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="0"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st1"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=22, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=-30)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=19)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_wbs_code">3</field>
+        <field name="depend_on_ids" eval="[(6, 0, [ref('demo_t_p1_b')])]"/>
+    </record>
+    <record id="demo_t4" model="project.task">
+        <field name="name">واجهات الخدمات الخلفية (APIs)</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-30)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="90"/>
+        <field name="pmi_weight" eval="3"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_demo')])]"/>
+        <field name="stage_id" ref="demo_st2"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=5, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=-30)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="parent_id" ref="demo_t_p1_c"/>
+        <field name="pmi_wbs_code">3.1</field>
+    </record>
+    <record id="demo_t5" model="project.task">
+        <field name="name">بوابة المستفيدين (الواجهة الأمامية)</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-20)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="65"/>
+        <field name="pmi_weight" eval="3"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st2"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=15, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=-20)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=12)).strftime('%Y-%m-%d')"/>
+        <field name="parent_id" ref="demo_t_p1_c"/>
+        <field name="pmi_wbs_code">3.2</field>
+    </record>
+    <record id="demo_t6" model="project.task">
+        <field name="name">الربط مع بوابة التكامل الوطنية</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=0)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=22)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="25"/>
+        <field name="pmi_weight" eval="2"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_demo')])]"/>
+        <field name="stage_id" ref="demo_st2"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=22, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=0)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=19)).strftime('%Y-%m-%d')"/>
+        <field name="parent_id" ref="demo_t_p1_c"/>
+        <field name="pmi_wbs_code">3.3</field>
+    </record>
+    <record id="demo_t_p1_d" model="project.task">
+        <field name="name">الاختبار وضمان الجودة</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=42)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="0"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st1"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=42, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=39)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_wbs_code">4</field>
+        <field name="depend_on_ids" eval="[(6, 0, [ref('demo_t_p1_c')])]"/>
+    </record>
+    <record id="demo_t8" model="project.task">
+        <field name="name">اختبار القبول من المستخدمين (UAT)</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=42)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="0"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st1"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=42, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=39)).strftime('%Y-%m-%d')"/>
+        <field name="parent_id" ref="demo_t_p1_d"/>
+        <field name="pmi_wbs_code">4.1</field>
+    </record>
+    <record id="demo_t_p1_e" model="project.task">
+        <field name="name">الإطلاق والتدريب</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=42)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="0"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st1"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=60, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=42)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=57)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_wbs_code">5</field>
+        <field name="depend_on_ids" eval="[(6, 0, [ref('demo_t_p1_d')])]"/>
+    </record>
+    <record id="demo_t_p2_a" model="project.task">
+        <field name="name">تحليل الفجوات والعمليات</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-150)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=-115)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="100"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_demo')])]"/>
+        <field name="stage_id" ref="demo_st3"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=-115, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">1_done</field>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=-150)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=-115)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_wbs_code">1</field>
+    </record>
+    <record id="demo_t_p2_b" model="project.task">
+        <field name="name">إعداد وتهيئة الوحدات المالية</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-115)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=-55)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="100"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_demo')])]"/>
+        <field name="stage_id" ref="demo_st3"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=-55, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">1_done</field>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=-115)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=-55)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_wbs_code">2</field>
+        <field name="depend_on_ids" eval="[(6, 0, [ref('demo_t_p2_a')])]"/>
+    </record>
+    <record id="demo_t_p2_c" model="project.task">
+        <field name="name">ترحيل البيانات</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="0"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_demo')])]"/>
+        <field name="stage_id" ref="demo_st1"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=5, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=-3)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_wbs_code">3</field>
+        <field name="depend_on_ids" eval="[(6, 0, [ref('demo_t_p2_b')])]"/>
+    </record>
+    <record id="demo_t13" model="project.task">
+        <field name="name">ترحيل بيانات الموردين والعملاء</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=-20)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="100"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_demo')])]"/>
+        <field name="stage_id" ref="demo_st3"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=-20, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">1_done</field>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=-20)).strftime('%Y-%m-%d')"/>
+        <field name="parent_id" ref="demo_t_p2_c"/>
+        <field name="pmi_wbs_code">3.1</field>
+    </record>
+    <record id="demo_t14" model="project.task">
+        <field name="name">ترحيل الأرصدة الافتتاحية</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-30)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=0)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="40"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_demo')])]"/>
+        <field name="stage_id" ref="demo_st2"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=0, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=-30)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=-8)).strftime('%Y-%m-%d')"/>
+        <field name="parent_id" ref="demo_t_p2_c"/>
+        <field name="pmi_wbs_code">3.2</field>
+    </record>
+    <record id="demo_t_p2_d" model="project.task">
+        <field name="name">وحدة المشتريات والمخازن</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-50)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="30"/>
+        <field name="pmi_weight" eval="2"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_demo')])]"/>
+        <field name="stage_id" ref="demo_st2"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=10, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=-50)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=2)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_wbs_code">4</field>
+        <field name="depend_on_ids" eval="[(6, 0, [ref('demo_t_p2_b')])]"/>
+    </record>
+    <record id="demo_t_p2_e" model="project.task">
+        <field name="name">التدريب والتشغيل التجريبي</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="0"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_demo')])]"/>
+        <field name="stage_id" ref="demo_st1"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=30, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_base_start" eval="(DateTime.today() + relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_base_end" eval="(DateTime.today() + relativedelta(days=22)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_wbs_code">5</field>
+        <field name="depend_on_ids" eval="[(6, 0, [ref('demo_t_p2_c')])]"/>
+    </record>
+    <record id="demo_t17" model="project.task">
+        <field name="name">دراسة المتطلبات التقنية</field>
+        <field name="project_id" ref="demo_p3"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=40)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="20"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st2"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=40, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_wbs_code">1</field>
+    </record>
+    <record id="demo_t18" model="project.task">
+        <field name="name">تحديد البنية السحابية المستهدفة</field>
+        <field name="project_id" ref="demo_p3"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=70)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="0"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st1"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=70, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_wbs_code">2</field>
+    </record>
+    <record id="demo_t19" model="project.task">
+        <field name="name">طرح المنافسة واختيار المورد</field>
+        <field name="project_id" ref="demo_p3"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=110)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="0"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st1"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=110, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_wbs_code">3</field>
+    </record>
+    <record id="demo_t20" model="project.task">
+        <field name="name">التنفيذ والترحيل</field>
+        <field name="project_id" ref="demo_p3"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=110)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=190)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="0"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st1"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=190, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_wbs_code">4</field>
+    </record>
+    <record id="demo_t21" model="project.task">
+        <field name="name">جرد الوثائق</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-300)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=-250)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="100"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st3"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=-250, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">1_done</field>
+        <field name="pmi_wbs_code">1</field>
+    </record>
+    <record id="demo_t22" model="project.task">
+        <field name="name">المسح الضوئي والفهرسة</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-250)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=-120)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="100"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st3"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=-120, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">1_done</field>
+        <field name="pmi_wbs_code">2</field>
+    </record>
+    <record id="demo_t23" model="project.task">
+        <field name="name">إعداد النظام والصلاحيات</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-150)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=-70)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="100"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st3"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=-70, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">1_done</field>
+        <field name="pmi_wbs_code">3</field>
+    </record>
+    <record id="demo_t24" model="project.task">
+        <field name="name">التسليم والتدريب</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=-70)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=-35)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="100"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st3"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=-35, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">1_done</field>
+        <field name="pmi_wbs_code">4</field>
+    </record>
+    <record id="demo_t25" model="project.task">
+        <field name="name">دراسة الجدوى الأولية</field>
+        <field name="project_id" ref="demo_p4"/>
+        <field name="pmi_start" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_end" eval="(DateTime.today() + relativedelta(days=50)).strftime('%Y-%m-%d')"/>
+        <field name="pmi_percent" eval="0"/>
+        <field name="pmi_weight" eval="1"/>
+        <field name="user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        <field name="stage_id" ref="demo_st1"/>
+        <field name="date_deadline" eval="(DateTime.today() + relativedelta(days=50, hour=16, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="pmi_wbs_code">1</field>
+    </record>
+    <record id="demo_rq1" model="pmi.request">
+        <field name="name">منصة الخدمات الإلكترونية للمستفيدين</field>
+        <field name="state">converted</field>
+        <field name="expected_cost" eval="1200000"/>
+        <field name="priority">3</field>
+        <field name="requester_id" ref="base.user_admin"/>
+        <field name="department_id" ref="demo_dep_it"/>
+        <field name="portfolio_id" ref="demo_pf"/>
+        <field name="expected_start" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="expected_duration" eval="8"/>
+        <field name="contracting_method">public</field>
+        <field name="business_case" type="html"><p>تحتاج الجهة إلى هذه المبادرة لتحسين مستوى الخدمة وتقليل التكاليف التشغيلية.</p></field>
+        <field name="justification" type="html"><p>المبررات: رفع الكفاءة، الامتثال للتوجهات الوطنية، تحسين تجربة المستفيد.</p></field>
+        <field name="benefits" type="html"><p>تقليل زمن الإنجاز، رفع الرضا، خفض التكلفة التشغيلية.</p></field>
+        <field name="project_id" ref="demo_p1"/>
+    </record>
+    <record id="demo_rq2" model="pmi.request">
+        <field name="name">مشروع الذكاء الاصطناعي لخدمة العملاء</field>
+        <field name="state">review</field>
+        <field name="expected_cost" eval="750000"/>
+        <field name="priority">2</field>
+        <field name="requester_id" ref="base.user_admin"/>
+        <field name="department_id" ref="demo_dep_it"/>
+        <field name="portfolio_id" ref="demo_pf"/>
+        <field name="expected_start" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="expected_duration" eval="8"/>
+        <field name="contracting_method">public</field>
+        <field name="business_case" type="html"><p>تحتاج الجهة إلى هذه المبادرة لتحسين مستوى الخدمة وتقليل التكاليف التشغيلية.</p></field>
+        <field name="justification" type="html"><p>المبررات: رفع الكفاءة، الامتثال للتوجهات الوطنية، تحسين تجربة المستفيد.</p></field>
+        <field name="benefits" type="html"><p>تقليل زمن الإنجاز، رفع الرضا، خفض التكلفة التشغيلية.</p></field>
+    </record>
+    <record id="demo_rq3" model="pmi.request">
+        <field name="name">نظام إدارة المراسلات والأرشفة الذكية</field>
+        <field name="state">submitted</field>
+        <field name="expected_cost" eval="450000"/>
+        <field name="priority">1</field>
+        <field name="requester_id" ref="base.user_admin"/>
+        <field name="department_id" ref="demo_dep_it"/>
+        <field name="portfolio_id" ref="demo_pf"/>
+        <field name="expected_start" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="expected_duration" eval="8"/>
+        <field name="contracting_method">public</field>
+        <field name="business_case" type="html"><p>تحتاج الجهة إلى هذه المبادرة لتحسين مستوى الخدمة وتقليل التكاليف التشغيلية.</p></field>
+        <field name="justification" type="html"><p>المبررات: رفع الكفاءة، الامتثال للتوجهات الوطنية، تحسين تجربة المستفيد.</p></field>
+        <field name="benefits" type="html"><p>تقليل زمن الإنجاز، رفع الرضا، خفض التكلفة التشغيلية.</p></field>
+    </record>
+    <record id="demo_rq4" model="pmi.request">
+        <field name="name">تحديث شبكة الفروع</field>
+        <field name="state">rejected</field>
+        <field name="expected_cost" eval="2500000"/>
+        <field name="priority">1</field>
+        <field name="requester_id" ref="base.user_admin"/>
+        <field name="department_id" ref="demo_dep_it"/>
+        <field name="portfolio_id" ref="demo_pf"/>
+        <field name="expected_start" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="expected_duration" eval="8"/>
+        <field name="contracting_method">public</field>
+        <field name="business_case" type="html"><p>تحتاج الجهة إلى هذه المبادرة لتحسين مستوى الخدمة وتقليل التكاليف التشغيلية.</p></field>
+        <field name="justification" type="html"><p>المبررات: رفع الكفاءة، الامتثال للتوجهات الوطنية، تحسين تجربة المستفيد.</p></field>
+        <field name="benefits" type="html"><p>تقليل زمن الإنجاز، رفع الرضا، خفض التكلفة التشغيلية.</p></field>
+    </record>
+    <record id="demo_rq5" model="pmi.request">
+        <field name="name">تطبيق الجوال للخدمات الذاتية</field>
+        <field name="state">approved</field>
+        <field name="expected_cost" eval="600000"/>
+        <field name="priority">2</field>
+        <field name="requester_id" ref="base.user_admin"/>
+        <field name="department_id" ref="demo_dep_it"/>
+        <field name="portfolio_id" ref="demo_pf"/>
+        <field name="expected_start" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="expected_duration" eval="8"/>
+        <field name="contracting_method">public</field>
+        <field name="business_case" type="html"><p>تحتاج الجهة إلى هذه المبادرة لتحسين مستوى الخدمة وتقليل التكاليف التشغيلية.</p></field>
+        <field name="justification" type="html"><p>المبررات: رفع الكفاءة، الامتثال للتوجهات الوطنية، تحسين تجربة المستفيد.</p></field>
+        <field name="benefits" type="html"><p>تقليل زمن الإنجاز، رفع الرضا، خفض التكلفة التشغيلية.</p></field>
+    </record>
+    <record id="demo_ch1" model="pmi.charter">
+        <field name="name">ميثاق مشروع - منصة الخدمات الإلكترونية للمستفيدين</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="state">approved</field>
+        <field name="budget" eval="900000"/>
+        <field name="manager_id" ref="base.user_admin"/>
+        <field name="sponsor_id" ref="demo_pt_ceo"/>
+        <field name="executing_department_id" ref="demo_dep_it"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="purpose" type="html"><p>تحقيق التحول الرقمي المستهدف وفق الخطة الاستراتيجية للجهة.</p></field>
+        <field name="objectives" type="html"><p>1) تسليم المخرجات ضمن الميزانية. 2) رضا المستفيدين لا يقل عن 85٪. 3) الالتزام بالجدول الزمني.</p></field>
+        <field name="scope_summary" type="html"><p>تحليل وتصميم وتطوير وتشغيل النظام مع التدريب ونقل المعرفة.</p></field>
+        <field name="deliverables_summary" type="html"><p>وثيقة المتطلبات، التصميم، النظام، تقارير الاختبار، دليل المستخدم.</p></field>
+        <field name="success_criteria" type="html"><p>قبول المخرجات من الراعي، تحقيق مؤشرات الأداء المتفق عليها.</p></field>
+        <field name="risks_summary" type="html"><p>تأخر الموردين، تغير المتطلبات، ضعف التبني.</p></field>
+        <field name="constraints_summary" type="html"><p>الميزانية المعتمدة والإطار الزمني ثابتان؛ توفر الموارد البشرية الأساسية.</p></field>
+        <field name="authority" type="html"><p>مدير المشروع مخول بإدارة الموارد وطلب التغييرات ضمن حدود الميزانية.</p></field>
+        <field name="approved_by" ref="base.user_admin"/>
+        <field name="approved_date" eval="(DateTime.today() + relativedelta(days=-100)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_ch2" model="pmi.charter">
+        <field name="name">ميثاق مشروع - نظام تخطيط الموارد المؤسسية (ERP)</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="state">approved</field>
+        <field name="budget" eval="2400000"/>
+        <field name="manager_id" ref="base.user_demo"/>
+        <field name="sponsor_id" ref="demo_pt_ceo"/>
+        <field name="executing_department_id" ref="demo_dep_it"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-150)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="purpose" type="html"><p>تحقيق التحول الرقمي المستهدف وفق الخطة الاستراتيجية للجهة.</p></field>
+        <field name="objectives" type="html"><p>1) تسليم المخرجات ضمن الميزانية. 2) رضا المستفيدين لا يقل عن 85٪. 3) الالتزام بالجدول الزمني.</p></field>
+        <field name="scope_summary" type="html"><p>تحليل وتصميم وتطوير وتشغيل النظام مع التدريب ونقل المعرفة.</p></field>
+        <field name="deliverables_summary" type="html"><p>وثيقة المتطلبات، التصميم، النظام، تقارير الاختبار، دليل المستخدم.</p></field>
+        <field name="success_criteria" type="html"><p>قبول المخرجات من الراعي، تحقيق مؤشرات الأداء المتفق عليها.</p></field>
+        <field name="risks_summary" type="html"><p>تأخر الموردين، تغير المتطلبات، ضعف التبني.</p></field>
+        <field name="constraints_summary" type="html"><p>الميزانية المعتمدة والإطار الزمني ثابتان؛ توفر الموارد البشرية الأساسية.</p></field>
+        <field name="authority" type="html"><p>مدير المشروع مخول بإدارة الموارد وطلب التغييرات ضمن حدود الميزانية.</p></field>
+        <field name="approved_by" ref="base.user_admin"/>
+        <field name="approved_date" eval="(DateTime.today() + relativedelta(days=-100)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_ch3" model="pmi.charter">
+        <field name="name">ميثاق مشروع - مركز البيانات والاستضافة السحابية</field>
+        <field name="project_id" ref="demo_p3"/>
+        <field name="state">approved</field>
+        <field name="budget" eval="1800000"/>
+        <field name="manager_id" ref="base.user_admin"/>
+        <field name="sponsor_id" ref="demo_pt_ceo"/>
+        <field name="executing_department_id" ref="demo_dep_it"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=200)).strftime('%Y-%m-%d')"/>
+        <field name="purpose" type="html"><p>تحقيق التحول الرقمي المستهدف وفق الخطة الاستراتيجية للجهة.</p></field>
+        <field name="objectives" type="html"><p>1) تسليم المخرجات ضمن الميزانية. 2) رضا المستفيدين لا يقل عن 85٪. 3) الالتزام بالجدول الزمني.</p></field>
+        <field name="scope_summary" type="html"><p>تحليل وتصميم وتطوير وتشغيل النظام مع التدريب ونقل المعرفة.</p></field>
+        <field name="deliverables_summary" type="html"><p>وثيقة المتطلبات، التصميم، النظام، تقارير الاختبار، دليل المستخدم.</p></field>
+        <field name="success_criteria" type="html"><p>قبول المخرجات من الراعي، تحقيق مؤشرات الأداء المتفق عليها.</p></field>
+        <field name="risks_summary" type="html"><p>تأخر الموردين، تغير المتطلبات، ضعف التبني.</p></field>
+        <field name="constraints_summary" type="html"><p>الميزانية المعتمدة والإطار الزمني ثابتان؛ توفر الموارد البشرية الأساسية.</p></field>
+        <field name="authority" type="html"><p>مدير المشروع مخول بإدارة الموارد وطلب التغييرات ضمن حدود الميزانية.</p></field>
+        <field name="approved_by" ref="base.user_admin"/>
+        <field name="approved_date" eval="(DateTime.today() + relativedelta(days=-100)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_ch4" model="pmi.charter">
+        <field name="name">ميثاق مشروع - تطبيق الجوال للخدمات الذاتية</field>
+        <field name="project_id" ref="demo_p4"/>
+        <field name="state">review</field>
+        <field name="budget" eval="600000"/>
+        <field name="manager_id" ref="base.user_demo"/>
+        <field name="sponsor_id" ref="demo_pt_ceo"/>
+        <field name="executing_department_id" ref="demo_dep_it"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=150)).strftime('%Y-%m-%d')"/>
+        <field name="purpose" type="html"><p>تحقيق التحول الرقمي المستهدف وفق الخطة الاستراتيجية للجهة.</p></field>
+        <field name="objectives" type="html"><p>1) تسليم المخرجات ضمن الميزانية. 2) رضا المستفيدين لا يقل عن 85٪. 3) الالتزام بالجدول الزمني.</p></field>
+        <field name="scope_summary" type="html"><p>تحليل وتصميم وتطوير وتشغيل النظام مع التدريب ونقل المعرفة.</p></field>
+        <field name="deliverables_summary" type="html"><p>وثيقة المتطلبات، التصميم، النظام، تقارير الاختبار، دليل المستخدم.</p></field>
+        <field name="success_criteria" type="html"><p>قبول المخرجات من الراعي، تحقيق مؤشرات الأداء المتفق عليها.</p></field>
+        <field name="risks_summary" type="html"><p>تأخر الموردين، تغير المتطلبات، ضعف التبني.</p></field>
+        <field name="constraints_summary" type="html"><p>الميزانية المعتمدة والإطار الزمني ثابتان؛ توفر الموارد البشرية الأساسية.</p></field>
+        <field name="authority" type="html"><p>مدير المشروع مخول بإدارة الموارد وطلب التغييرات ضمن حدود الميزانية.</p></field>
+    </record>
+    <record id="demo_ch5" model="pmi.charter">
+        <field name="name">ميثاق مشروع - مشروع الأرشفة الإلكترونية</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="state">approved</field>
+        <field name="budget" eval="500000"/>
+        <field name="manager_id" ref="base.user_admin"/>
+        <field name="sponsor_id" ref="demo_pt_ceo"/>
+        <field name="executing_department_id" ref="demo_dep_it"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-300)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=-30)).strftime('%Y-%m-%d')"/>
+        <field name="purpose" type="html"><p>تحقيق التحول الرقمي المستهدف وفق الخطة الاستراتيجية للجهة.</p></field>
+        <field name="objectives" type="html"><p>1) تسليم المخرجات ضمن الميزانية. 2) رضا المستفيدين لا يقل عن 85٪. 3) الالتزام بالجدول الزمني.</p></field>
+        <field name="scope_summary" type="html"><p>تحليل وتصميم وتطوير وتشغيل النظام مع التدريب ونقل المعرفة.</p></field>
+        <field name="deliverables_summary" type="html"><p>وثيقة المتطلبات، التصميم، النظام، تقارير الاختبار، دليل المستخدم.</p></field>
+        <field name="success_criteria" type="html"><p>قبول المخرجات من الراعي، تحقيق مؤشرات الأداء المتفق عليها.</p></field>
+        <field name="risks_summary" type="html"><p>تأخر الموردين، تغير المتطلبات، ضعف التبني.</p></field>
+        <field name="constraints_summary" type="html"><p>الميزانية المعتمدة والإطار الزمني ثابتان؛ توفر الموارد البشرية الأساسية.</p></field>
+        <field name="authority" type="html"><p>مدير المشروع مخول بإدارة الموارد وطلب التغييرات ضمن حدود الميزانية.</p></field>
+        <field name="approved_by" ref="base.user_admin"/>
+        <field name="approved_date" eval="(DateTime.today() + relativedelta(days=-100)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_sh1" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="partner_id" ref="demo_pt_ceo"/>
+        <field name="role_id" ref="demo_role_sponsor"/>
+        <field name="influence">5</field>
+        <field name="interest">4</field>
+        <field name="current_engagement">leading</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh2" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="partner_id" ref="demo_pt_finance"/>
+        <field name="role_id" ref="demo_role_reg"/>
+        <field name="influence">4</field>
+        <field name="interest">3</field>
+        <field name="current_engagement">neutral</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh3" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="partner_id" ref="demo_pt_it"/>
+        <field name="role_id" ref="demo_role_user"/>
+        <field name="influence">3</field>
+        <field name="interest">5</field>
+        <field name="current_engagement">supportive</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh4" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="partner_id" ref="demo_pt_users"/>
+        <field name="role_id" ref="demo_role_user"/>
+        <field name="influence">2</field>
+        <field name="interest">5</field>
+        <field name="current_engagement">neutral</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh5" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="partner_id" ref="demo_pt_ministry"/>
+        <field name="role_id" ref="demo_role_reg"/>
+        <field name="influence">5</field>
+        <field name="interest">2</field>
+        <field name="current_engagement">neutral</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh6" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="partner_id" ref="demo_pt_vendor1"/>
+        <field name="role_id" ref="demo_role_vendor"/>
+        <field name="influence">2</field>
+        <field name="interest">4</field>
+        <field name="current_engagement">supportive</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh7" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p2"/>
+        <field name="partner_id" ref="demo_pt_ceo"/>
+        <field name="role_id" ref="demo_role_sponsor"/>
+        <field name="influence">5</field>
+        <field name="interest">4</field>
+        <field name="current_engagement">leading</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh8" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p2"/>
+        <field name="partner_id" ref="demo_pt_finance"/>
+        <field name="role_id" ref="demo_role_reg"/>
+        <field name="influence">4</field>
+        <field name="interest">3</field>
+        <field name="current_engagement">neutral</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh9" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p2"/>
+        <field name="partner_id" ref="demo_pt_it"/>
+        <field name="role_id" ref="demo_role_user"/>
+        <field name="influence">3</field>
+        <field name="interest">5</field>
+        <field name="current_engagement">supportive</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh10" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p2"/>
+        <field name="partner_id" ref="demo_pt_users"/>
+        <field name="role_id" ref="demo_role_user"/>
+        <field name="influence">2</field>
+        <field name="interest">5</field>
+        <field name="current_engagement">neutral</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh11" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p2"/>
+        <field name="partner_id" ref="demo_pt_ministry"/>
+        <field name="role_id" ref="demo_role_reg"/>
+        <field name="influence">5</field>
+        <field name="interest">2</field>
+        <field name="current_engagement">neutral</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh12" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p2"/>
+        <field name="partner_id" ref="demo_pt_vendor1"/>
+        <field name="role_id" ref="demo_role_vendor"/>
+        <field name="influence">2</field>
+        <field name="interest">4</field>
+        <field name="current_engagement">supportive</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh13" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p3"/>
+        <field name="partner_id" ref="demo_pt_ceo"/>
+        <field name="role_id" ref="demo_role_sponsor"/>
+        <field name="influence">5</field>
+        <field name="interest">4</field>
+        <field name="current_engagement">leading</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh14" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p3"/>
+        <field name="partner_id" ref="demo_pt_finance"/>
+        <field name="role_id" ref="demo_role_reg"/>
+        <field name="influence">4</field>
+        <field name="interest">3</field>
+        <field name="current_engagement">neutral</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh15" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p3"/>
+        <field name="partner_id" ref="demo_pt_it"/>
+        <field name="role_id" ref="demo_role_user"/>
+        <field name="influence">3</field>
+        <field name="interest">5</field>
+        <field name="current_engagement">supportive</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh16" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p3"/>
+        <field name="partner_id" ref="demo_pt_users"/>
+        <field name="role_id" ref="demo_role_user"/>
+        <field name="influence">2</field>
+        <field name="interest">5</field>
+        <field name="current_engagement">neutral</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh17" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p3"/>
+        <field name="partner_id" ref="demo_pt_ministry"/>
+        <field name="role_id" ref="demo_role_reg"/>
+        <field name="influence">5</field>
+        <field name="interest">2</field>
+        <field name="current_engagement">neutral</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_sh18" model="pmi.stakeholder">
+        <field name="project_id" ref="demo_p3"/>
+        <field name="partner_id" ref="demo_pt_vendor1"/>
+        <field name="role_id" ref="demo_role_vendor"/>
+        <field name="influence">2</field>
+        <field name="interest">4</field>
+        <field name="current_engagement">supportive</field>
+        <field name="desired_engagement">supportive</field>
+        <field name="expectations" type="html"><p>تحقيق أهداف المشروع وفق الاتفاق.</p></field>
+        <field name="communication_needs" type="html"><p>تقرير حالة شهري واجتماع توجيهي ربع سنوي.</p></field>
+    </record>
+    <record id="demo_as0" model="pmi.assumption">
+        <field name="name">توفر بيئة الاختبار من إدارة التقنية في الوقت المحدد</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="kind">assumption</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="status">active</field>
+        <field name="description" type="html"><p>توفر بيئة الاختبار من إدارة التقنية في الوقت المحدد.</p></field>
+    </record>
+    <record id="demo_as1" model="pmi.assumption">
+        <field name="name">الإطلاق يجب أن يتم قبل نهاية الربع المالي</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="kind">constraint</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=35)).strftime('%Y-%m-%d')"/>
+        <field name="status">active</field>
+        <field name="description" type="html"><p>الإطلاق يجب أن يتم قبل نهاية الربع المالي.</p></field>
+    </record>
+    <record id="demo_as2" model="pmi.assumption">
+        <field name="name">جاهزية بوابة التكامل الوطنية</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="kind">dependency</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=40)).strftime('%Y-%m-%d')"/>
+        <field name="status">active</field>
+        <field name="description" type="html"><p>جاهزية بوابة التكامل الوطنية.</p></field>
+    </record>
+    <record id="demo_as3" model="pmi.assumption">
+        <field name="name">اعتماد العمليات الجديدة من الإدارة المالية قبل الترحيل</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="kind">assumption</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=45)).strftime('%Y-%m-%d')"/>
+        <field name="status">active</field>
+        <field name="description" type="html"><p>اعتماد العمليات الجديدة من الإدارة المالية قبل الترحيل.</p></field>
+    </record>
+    <record id="demo_as4" model="pmi.assumption">
+        <field name="name">ميزانية المشروع ثابتة ولا تزيد عن المعتمد</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="kind">constraint</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=50)).strftime('%Y-%m-%d')"/>
+        <field name="status">active</field>
+        <field name="description" type="html"><p>ميزانية المشروع ثابتة ولا تزيد عن المعتمد.</p></field>
+    </record>
+    <record id="demo_go0" model="pmi.goal">
+        <field name="name">رضا المستفيدين</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="measure">٪ رضا</field>
+        <field name="target_value" eval="90"/>
+        <field name="actual_value" eval="82"/>
+    </record>
+    <record id="demo_go1" model="pmi.goal">
+        <field name="name">خفض زمن إنجاز المعاملة</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="measure">أيام</field>
+        <field name="target_value" eval="2"/>
+        <field name="actual_value" eval="3"/>
+    </record>
+    <record id="demo_go2" model="pmi.goal">
+        <field name="name">إقفال الشهر المالي</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="measure">أيام</field>
+        <field name="target_value" eval="5"/>
+        <field name="actual_value" eval="9"/>
+    </record>
+    <record id="demo_go3" model="pmi.goal">
+        <field name="name">دقة المخزون</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="measure">٪</field>
+        <field name="target_value" eval="98"/>
+        <field name="actual_value" eval="91"/>
+    </record>
+    <record id="demo_pr1" model="pmi.procurement">
+        <field name="name">منافسة تطوير منصة الخدمات الإلكترونية</field>
+        <field name="doc_type">rfp</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="request_id" ref="demo_rq1"/>
+        <field name="state">awarded</field>
+        <field name="estimated_amount" eval="800000"/>
+        <field name="issue_date" eval="(DateTime.today() + relativedelta(days=-130)).strftime('%Y-%m-%d')"/>
+        <field name="submission_deadline" eval="(DateTime.today() + relativedelta(days=-110)).strftime('%Y-%m-%d')"/>
+        <field name="evaluation_date" eval="(DateTime.today() + relativedelta(days=-105)).strftime('%Y-%m-%d')"/>
+        <field name="award_date" eval="(DateTime.today() + relativedelta(days=-100)).strftime('%Y-%m-%d')"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+        <field name="partner_ids" eval="[(6, 0, [ref('demo_pt_vendor1'), ref('demo_pt_vendor2')])]"/>
+        <field name="scope" type="html"><p>تطوير وتشغيل المنصة وفق المواصفات.</p></field>
+        <field name="evaluation_criteria" type="html"><p>الفني 70٪ والمالي 30٪.</p></field>
+    </record>
+    <record id="demo_pr2" model="pmi.procurement">
+        <field name="name">طلب عروض أسعار - الاستضافة السحابية</field>
+        <field name="doc_type">rfq</field>
+        <field name="project_id" ref="demo_p3"/>
+        <field name="state">published</field>
+        <field name="estimated_amount" eval="1200000"/>
+        <field name="issue_date" eval="(DateTime.today() + relativedelta(days=-5)).strftime('%Y-%m-%d')"/>
+        <field name="submission_deadline" eval="(DateTime.today() + relativedelta(days=20)).strftime('%Y-%m-%d')"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+        <field name="partner_ids" eval="[(6, 0, [ref('demo_pt_vendor3')])]"/>
+    </record>
+    <record id="demo_pr3" model="pmi.procurement">
+        <field name="name">طلب معلومات - حلول الذكاء الاصطناعي</field>
+        <field name="doc_type">rfi</field>
+        <field name="state">draft</field>
+        <field name="estimated_amount" eval="0"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+    </record>
+    <record id="demo_pp1" model="pmi.proposal">
+        <field name="procurement_id" ref="demo_pr1"/>
+        <field name="partner_id" ref="demo_pt_vendor1"/>
+        <field name="amount" eval="780000"/>
+        <field name="technical_score" eval="88"/>
+        <field name="financial_score" eval="90"/>
+        <field name="selected" eval="True"/>
+    </record>
+    <record id="demo_pp2" model="pmi.proposal">
+        <field name="procurement_id" ref="demo_pr1"/>
+        <field name="partner_id" ref="demo_pt_vendor2"/>
+        <field name="amount" eval="820000"/>
+        <field name="technical_score" eval="79"/>
+        <field name="financial_score" eval="82"/>
+    </record>
+    <record id="demo_ct1" model="pmi.contract">
+        <field name="name">عقد تطوير منصة الخدمات الإلكترونية</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="partner_id" ref="demo_pt_vendor1"/>
+        <field name="contract_type_id" ref="demo_ct_fixed"/>
+        <field name="procurement_id" ref="demo_pr1"/>
+        <field name="contract_number">C-2026-014</field>
+        <field name="date_signed" eval="(DateTime.today() + relativedelta(days=-95)).strftime('%Y-%m-%d')"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="value" eval="780000"/>
+        <field name="state">active</field>
+    </record>
+    <record id="demo_ct2" model="pmi.contract">
+        <field name="name">عقد تنفيذ نظام ERP</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="partner_id" ref="demo_pt_vendor2"/>
+        <field name="contract_type_id" ref="demo_ct_fixed"/>
+        <field name="contract_number">C-2025-087</field>
+        <field name="date_signed" eval="(DateTime.today() + relativedelta(days=-160)).strftime('%Y-%m-%d')"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-150)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="value" eval="1900000"/>
+        <field name="state">active</field>
+    </record>
+    <record id="demo_pay1" model="pmi.payment">
+        <field name="name">المستخلص الأول</field>
+        <field name="contract_id" ref="demo_ct1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')"/>
+        <field name="progress_pct" eval="25"/>
+        <field name="gross_amount" eval="195000"/>
+        <field name="state">paid</field>
+    </record>
+    <record id="demo_pay2" model="pmi.payment">
+        <field name="name">المستخلص الثاني</field>
+        <field name="contract_id" ref="demo_ct1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-20)).strftime('%Y-%m-%d')"/>
+        <field name="progress_pct" eval="45"/>
+        <field name="gross_amount" eval="156000"/>
+        <field name="state">approved</field>
+    </record>
+    <record id="demo_pay3" model="pmi.payment">
+        <field name="name">المستخلص الأول - ERP</field>
+        <field name="contract_id" ref="demo_ct2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-100)).strftime('%Y-%m-%d')"/>
+        <field name="progress_pct" eval="30"/>
+        <field name="gross_amount" eval="570000"/>
+        <field name="state">paid</field>
+    </record>
+    <record id="demo_pay4" model="pmi.payment">
+        <field name="name">المستخلص الثاني - ERP</field>
+        <field name="contract_id" ref="demo_ct2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-40)).strftime('%Y-%m-%d')"/>
+        <field name="progress_pct" eval="55"/>
+        <field name="gross_amount" eval="475000"/>
+        <field name="state">paid</field>
+    </record>
+    <record id="demo_dl1" model="pmi.deliverable">
+        <field name="name">وثيقة المتطلبات والتحليل</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="phase">planning</field>
+        <field name="state">accepted</field>
+        <field name="due_date" eval="(DateTime.today() + relativedelta(days=-62)).strftime('%Y-%m-%d')"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+        <field name="acceptance_criteria" type="html"><p>اجتياز اختبارات القبول المتفق عليها.</p></field>
+        <field name="delivered_date" eval="(DateTime.today() + relativedelta(days=-62)).strftime('%Y-%m-%d')"/>
+        <field name="accepted_by" ref="demo_pt_ceo"/>
+        <field name="accepted_date" eval="(DateTime.today() + relativedelta(days=-59)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_dl2" model="pmi.deliverable">
+        <field name="name">التصميم المعماري وواجهات الاستخدام</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="phase">planning</field>
+        <field name="state">accepted</field>
+        <field name="due_date" eval="(DateTime.today() + relativedelta(days=-32)).strftime('%Y-%m-%d')"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+        <field name="acceptance_criteria" type="html"><p>اجتياز اختبارات القبول المتفق عليها.</p></field>
+        <field name="delivered_date" eval="(DateTime.today() + relativedelta(days=-32)).strftime('%Y-%m-%d')"/>
+        <field name="accepted_by" ref="demo_pt_ceo"/>
+        <field name="accepted_date" eval="(DateTime.today() + relativedelta(days=-29)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_dl3" model="pmi.deliverable">
+        <field name="name">النسخة التجريبية من المنصة</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="phase">executing</field>
+        <field name="state">inprogress</field>
+        <field name="due_date" eval="(DateTime.today() + relativedelta(days=20)).strftime('%Y-%m-%d')"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+        <field name="acceptance_criteria" type="html"><p>اجتياز اختبارات القبول المتفق عليها.</p></field>
+    </record>
+    <record id="demo_dl4" model="pmi.deliverable">
+        <field name="name">تقرير الاختبار ودليل المستخدم</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="phase">monitoring</field>
+        <field name="state">planned</field>
+        <field name="due_date" eval="(DateTime.today() + relativedelta(days=42)).strftime('%Y-%m-%d')"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+        <field name="acceptance_criteria" type="html"><p>اجتياز اختبارات القبول المتفق عليها.</p></field>
+    </record>
+    <record id="demo_dl5" model="pmi.deliverable">
+        <field name="name">وثيقة تحليل الفجوات</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="phase">planning</field>
+        <field name="state">accepted</field>
+        <field name="due_date" eval="(DateTime.today() + relativedelta(days=-115)).strftime('%Y-%m-%d')"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+        <field name="acceptance_criteria" type="html"><p>اجتياز اختبارات القبول المتفق عليها.</p></field>
+        <field name="delivered_date" eval="(DateTime.today() + relativedelta(days=-115)).strftime('%Y-%m-%d')"/>
+        <field name="accepted_by" ref="demo_pt_ceo"/>
+        <field name="accepted_date" eval="(DateTime.today() + relativedelta(days=-112)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_dl6" model="pmi.deliverable">
+        <field name="name">الوحدات المالية المهيأة</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="phase">executing</field>
+        <field name="state">delivered</field>
+        <field name="due_date" eval="(DateTime.today() + relativedelta(days=-55)).strftime('%Y-%m-%d')"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+        <field name="acceptance_criteria" type="html"><p>اجتياز اختبارات القبول المتفق عليها.</p></field>
+        <field name="delivered_date" eval="(DateTime.today() + relativedelta(days=-55)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_dl7" model="pmi.deliverable">
+        <field name="name">وحدة المشتريات والمخازن</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="phase">executing</field>
+        <field name="state">rejected</field>
+        <field name="due_date" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+        <field name="acceptance_criteria" type="html"><p>اجتياز اختبارات القبول المتفق عليها.</p></field>
+    </record>
+    <record id="demo_dl8" model="pmi.deliverable">
+        <field name="name">الأرشيف الإلكتروني الكامل</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="phase">closing</field>
+        <field name="state">accepted</field>
+        <field name="due_date" eval="(DateTime.today() + relativedelta(days=-40)).strftime('%Y-%m-%d')"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+        <field name="acceptance_criteria" type="html"><p>اجتياز اختبارات القبول المتفق عليها.</p></field>
+        <field name="delivered_date" eval="(DateTime.today() + relativedelta(days=-40)).strftime('%Y-%m-%d')"/>
+        <field name="accepted_by" ref="demo_pt_ceo"/>
+        <field name="accepted_date" eval="(DateTime.today() + relativedelta(days=-37)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_rqm0" model="pmi.requirement">
+        <field name="name">تسجيل دخول موحد عبر النفاذ الوطني</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="req_type">solution</field>
+        <field name="state">inprogress</field>
+        <field name="priority">2</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="deliverable_id" ref="demo_dl3"/>
+        <field name="acceptance_criteria" type="html"><p>يتحقق بنجاح حالة الاختبار المرتبطة.</p></field>
+    </record>
+    <record id="demo_rqm1" model="pmi.requirement">
+        <field name="name">تقديم الطلبات إلكترونياً وتتبع حالتها</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="req_type">business</field>
+        <field name="state">inprogress</field>
+        <field name="priority">2</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="deliverable_id" ref="demo_dl3"/>
+        <field name="acceptance_criteria" type="html"><p>يتحقق بنجاح حالة الاختبار المرتبطة.</p></field>
+    </record>
+    <record id="demo_rqm2" model="pmi.requirement">
+        <field name="name">دعم اللغتين العربية والإنجليزية</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="req_type">stakeholder</field>
+        <field name="state">verified</field>
+        <field name="priority">2</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="deliverable_id" ref="demo_dl3"/>
+        <field name="acceptance_criteria" type="html"><p>يتحقق بنجاح حالة الاختبار المرتبطة.</p></field>
+    </record>
+    <record id="demo_rqm3" model="pmi.requirement">
+        <field name="name">زمن استجابة أقل من ثانيتين</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="req_type">nonfunc</field>
+        <field name="state">approved</field>
+        <field name="priority">2</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="deliverable_id" ref="demo_dl3"/>
+        <field name="acceptance_criteria" type="html"><p>يتحقق بنجاح حالة الاختبار المرتبطة.</p></field>
+    </record>
+    <record id="demo_rqm4" model="pmi.requirement">
+        <field name="name">ربط المشتريات بالموازنة</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="req_type">business</field>
+        <field name="state">inprogress</field>
+        <field name="priority">2</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="deliverable_id" ref="demo_dl6"/>
+        <field name="acceptance_criteria" type="html"><p>يتحقق بنجاح حالة الاختبار المرتبطة.</p></field>
+    </record>
+    <record id="demo_rqm5" model="pmi.requirement">
+        <field name="name">تقارير مالية حسب الجهات</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="req_type">solution</field>
+        <field name="state">verified</field>
+        <field name="priority">2</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="deliverable_id" ref="demo_dl6"/>
+        <field name="acceptance_criteria" type="html"><p>يتحقق بنجاح حالة الاختبار المرتبطة.</p></field>
+    </record>
+    <record id="demo_ms1" model="pmi.milestone">
+        <field name="name">اعتماد وثيقة المتطلبات</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date_planned" eval="(DateTime.today() + relativedelta(days=-62)).strftime('%Y-%m-%d')"/>
+        <field name="date_baseline" eval="(DateTime.today() + relativedelta(days=-62)).strftime('%Y-%m-%d')"/>
+        <field name="state">achieved</field>
+        <field name="date_actual" eval="(DateTime.today() + relativedelta(days=-62)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_ms2" model="pmi.milestone">
+        <field name="name">اعتماد التصميم</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date_planned" eval="(DateTime.today() + relativedelta(days=-32)).strftime('%Y-%m-%d')"/>
+        <field name="date_baseline" eval="(DateTime.today() + relativedelta(days=-32)).strftime('%Y-%m-%d')"/>
+        <field name="state">achieved</field>
+        <field name="date_actual" eval="(DateTime.today() + relativedelta(days=-30)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_ms3" model="pmi.milestone">
+        <field name="name">اكتمال التطوير</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date_planned" eval="(DateTime.today() + relativedelta(days=20)).strftime('%Y-%m-%d')"/>
+        <field name="date_baseline" eval="(DateTime.today() + relativedelta(days=20)).strftime('%Y-%m-%d')"/>
+        <field name="state">planned</field>
+    </record>
+    <record id="demo_ms4" model="pmi.milestone">
+        <field name="name">الإطلاق الرسمي</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date_planned" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="date_baseline" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="state">planned</field>
+    </record>
+    <record id="demo_ms5" model="pmi.milestone">
+        <field name="name">اكتمال إعداد الوحدات المالية</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date_planned" eval="(DateTime.today() + relativedelta(days=-55)).strftime('%Y-%m-%d')"/>
+        <field name="date_baseline" eval="(DateTime.today() + relativedelta(days=-55)).strftime('%Y-%m-%d')"/>
+        <field name="state">achieved</field>
+        <field name="date_actual" eval="(DateTime.today() + relativedelta(days=-45)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_ms6" model="pmi.milestone">
+        <field name="name">ترحيل البيانات</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date_planned" eval="(DateTime.today() + relativedelta(days=-5)).strftime('%Y-%m-%d')"/>
+        <field name="date_baseline" eval="(DateTime.today() + relativedelta(days=-5)).strftime('%Y-%m-%d')"/>
+        <field name="state">missed</field>
+    </record>
+    <record id="demo_ms7" model="pmi.milestone">
+        <field name="name">التشغيل الفعلي</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date_planned" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="date_baseline" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="state">planned</field>
+    </record>
+    <record id="demo_ms8" model="pmi.milestone">
+        <field name="name">اعتماد التصميم المعماري</field>
+        <field name="project_id" ref="demo_p3"/>
+        <field name="date_planned" eval="(DateTime.today() + relativedelta(days=70)).strftime('%Y-%m-%d')"/>
+        <field name="date_baseline" eval="(DateTime.today() + relativedelta(days=70)).strftime('%Y-%m-%d')"/>
+        <field name="state">planned</field>
+    </record>
+    <record id="demo_bl_p1_0" model="pmi.budget.line">
+        <field name="name">تطوير البرمجيات</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="category">subcontract</field>
+        <field name="planned_amount" eval="560000"/>
+    </record>
+    <record id="demo_bl_p1_1" model="pmi.budget.line">
+        <field name="name">البنية التحتية والاستضافة</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="category">equipment</field>
+        <field name="planned_amount" eval="120000"/>
+    </record>
+    <record id="demo_bl_p1_2" model="pmi.budget.line">
+        <field name="name">إدارة المشروع والجودة</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="category">labor</field>
+        <field name="planned_amount" eval="140000"/>
+    </record>
+    <record id="demo_bl_p1_3" model="pmi.budget.line">
+        <field name="name">احتياطي الطوارئ</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="category">contingency</field>
+        <field name="planned_amount" eval="80000"/>
+    </record>
+    <record id="demo_bl_p2_0" model="pmi.budget.line">
+        <field name="name">تراخيص وتهيئة النظام</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="category">subcontract</field>
+        <field name="planned_amount" eval="1500000"/>
+    </record>
+    <record id="demo_bl_p2_1" model="pmi.budget.line">
+        <field name="name">خدمات الاستشارات</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="category">services</field>
+        <field name="planned_amount" eval="450000"/>
+    </record>
+    <record id="demo_bl_p2_2" model="pmi.budget.line">
+        <field name="name">الأجهزة والبنية</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="category">equipment</field>
+        <field name="planned_amount" eval="250000"/>
+    </record>
+    <record id="demo_bl_p2_3" model="pmi.budget.line">
+        <field name="name">التدريب</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="category">services</field>
+        <field name="planned_amount" eval="120000"/>
+    </record>
+    <record id="demo_bl_p2_4" model="pmi.budget.line">
+        <field name="name">احتياطي الطوارئ</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="category">contingency</field>
+        <field name="planned_amount" eval="80000"/>
+    </record>
+    <record id="demo_bl_p3_0" model="pmi.budget.line">
+        <field name="name">الاستضافة السحابية</field>
+        <field name="project_id" ref="demo_p3"/>
+        <field name="category">services</field>
+        <field name="planned_amount" eval="1200000"/>
+    </record>
+    <record id="demo_bl_p3_1" model="pmi.budget.line">
+        <field name="name">الأجهزة</field>
+        <field name="project_id" ref="demo_p3"/>
+        <field name="category">equipment</field>
+        <field name="planned_amount" eval="400000"/>
+    </record>
+    <record id="demo_bl_p3_2" model="pmi.budget.line">
+        <field name="name">الاستشارات</field>
+        <field name="project_id" ref="demo_p3"/>
+        <field name="category">labor</field>
+        <field name="planned_amount" eval="200000"/>
+    </record>
+    <record id="demo_bl_p5_0" model="pmi.budget.line">
+        <field name="name">المسح الضوئي</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="category">subcontract</field>
+        <field name="planned_amount" eval="300000"/>
+    </record>
+    <record id="demo_bl_p5_1" model="pmi.budget.line">
+        <field name="name">النظام</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="category">equipment</field>
+        <field name="planned_amount" eval="200000"/>
+    </record>
+    <record id="demo_cs_p1_0" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 1</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-143)).strftime('%Y-%m-%d')"/>
+        <field name="category">labor</field>
+        <field name="amount" eval="71700.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor1"/>
+    </record>
+    <record id="demo_cs_p1_1" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 2</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-115)).strftime('%Y-%m-%d')"/>
+        <field name="category">subcontract</field>
+        <field name="amount" eval="71700.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor1"/>
+    </record>
+    <record id="demo_cs_p1_2" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 3</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-87)).strftime('%Y-%m-%d')"/>
+        <field name="category">subcontract</field>
+        <field name="amount" eval="71700.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor1"/>
+    </record>
+    <record id="demo_cs_p1_3" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 4</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-59)).strftime('%Y-%m-%d')"/>
+        <field name="category">labor</field>
+        <field name="amount" eval="71700.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor1"/>
+    </record>
+    <record id="demo_cs_p1_4" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 5</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-31)).strftime('%Y-%m-%d')"/>
+        <field name="category">subcontract</field>
+        <field name="amount" eval="71700.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor1"/>
+    </record>
+    <record id="demo_cs_p1_5" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 6</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-3)).strftime('%Y-%m-%d')"/>
+        <field name="category">subcontract</field>
+        <field name="amount" eval="71700.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor1"/>
+    </record>
+    <record id="demo_cs_p2_0" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 1</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-143)).strftime('%Y-%m-%d')"/>
+        <field name="category">labor</field>
+        <field name="amount" eval="350000.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor2"/>
+    </record>
+    <record id="demo_cs_p2_1" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 2</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-115)).strftime('%Y-%m-%d')"/>
+        <field name="category">subcontract</field>
+        <field name="amount" eval="350000.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor2"/>
+    </record>
+    <record id="demo_cs_p2_2" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 3</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-87)).strftime('%Y-%m-%d')"/>
+        <field name="category">subcontract</field>
+        <field name="amount" eval="350000.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor2"/>
+    </record>
+    <record id="demo_cs_p2_3" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 4</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-59)).strftime('%Y-%m-%d')"/>
+        <field name="category">labor</field>
+        <field name="amount" eval="350000.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor2"/>
+    </record>
+    <record id="demo_cs_p2_4" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 5</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-31)).strftime('%Y-%m-%d')"/>
+        <field name="category">subcontract</field>
+        <field name="amount" eval="350000.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor2"/>
+    </record>
+    <record id="demo_cs_p2_5" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 6</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-3)).strftime('%Y-%m-%d')"/>
+        <field name="category">subcontract</field>
+        <field name="amount" eval="350000.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor2"/>
+    </record>
+    <record id="demo_cs_p5_0" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 1</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-290)).strftime('%Y-%m-%d')"/>
+        <field name="category">labor</field>
+        <field name="amount" eval="80000.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor2"/>
+    </record>
+    <record id="demo_cs_p5_1" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 2</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-250)).strftime('%Y-%m-%d')"/>
+        <field name="category">subcontract</field>
+        <field name="amount" eval="80000.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor2"/>
+    </record>
+    <record id="demo_cs_p5_2" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 3</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-210)).strftime('%Y-%m-%d')"/>
+        <field name="category">subcontract</field>
+        <field name="amount" eval="80000.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor2"/>
+    </record>
+    <record id="demo_cs_p5_3" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 4</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-170)).strftime('%Y-%m-%d')"/>
+        <field name="category">labor</field>
+        <field name="amount" eval="80000.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor2"/>
+    </record>
+    <record id="demo_cs_p5_4" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 5</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-130)).strftime('%Y-%m-%d')"/>
+        <field name="category">subcontract</field>
+        <field name="amount" eval="80000.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor2"/>
+    </record>
+    <record id="demo_cs_p5_5" model="pmi.cost">
+        <field name="name">دفعة تنفيذ رقم 6</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="category">subcontract</field>
+        <field name="amount" eval="80000.0"/>
+        <field name="state">confirmed</field>
+        <field name="partner_id" ref="demo_pt_vendor2"/>
+    </record>
+    <record id="demo_cs_draft" model="pmi.cost">
+        <field name="name">مصروفات سفر - زيارة ميدانية</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-2)).strftime('%Y-%m-%d')"/>
+        <field name="category">travel</field>
+        <field name="amount" eval="8500"/>
+        <field name="state">draft</field>
+    </record>
+    <record id="demo_rk1" model="pmi.risk">
+        <field name="name">تأخر الربط مع بوابة التكامل الوطنية</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="category_id" ref="demo_rc_ext"/>
+        <field name="probability">4</field>
+        <field name="impact">5</field>
+        <field name="response">mitigate</field>
+        <field name="state">monitoring</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="kind">threat</field>
+        <field name="cost_impact" eval="150000"/>
+        <field name="schedule_impact" eval="20"/>
+        <field name="date_identified" eval="(DateTime.today() + relativedelta(days=-40)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>وصف الخطر وأسبابه المحتملة وتأثيره على أهداف المشروع.</p></field>
+        <field name="response_plan" type="html"><p>خطة الاستجابة: متابعة أسبوعية وتصعيد للجنة التوجيهية عند تحقق مؤشر الإنذار.</p></field>
+        <field name="contingency_plan" type="html"><p>تفعيل الخطة البديلة وطلب تمويل من الاحتياطي الإداري.</p></field>
+        <field name="trigger">انسحاب فريق الجهة المعنية من جلسات الربط</field>
+        <field name="residual_probability">2</field>
+        <field name="residual_impact">5</field>
+    </record>
+    <record id="demo_rk2" model="pmi.risk">
+        <field name="name">نقص الكفاءات في فريق التطوير</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="category_id" ref="demo_rc_tech"/>
+        <field name="probability">3</field>
+        <field name="impact">4</field>
+        <field name="response">mitigate</field>
+        <field name="state">planned</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="kind">threat</field>
+        <field name="cost_impact" eval="60000"/>
+        <field name="schedule_impact" eval="10"/>
+        <field name="date_identified" eval="(DateTime.today() + relativedelta(days=-40)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>وصف الخطر وأسبابه المحتملة وتأثيره على أهداف المشروع.</p></field>
+        <field name="response_plan" type="html"><p>خطة الاستجابة: متابعة أسبوعية وتصعيد للجنة التوجيهية عند تحقق مؤشر الإنذار.</p></field>
+        <field name="contingency_plan" type="html"><p>تفعيل الخطة البديلة وطلب تمويل من الاحتياطي الإداري.</p></field>
+        <field name="residual_probability">1</field>
+        <field name="residual_impact">4</field>
+    </record>
+    <record id="demo_rk3" model="pmi.risk">
+        <field name="name">تغيّر المتطلبات من المستفيدين</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="category_id" ref="demo_rc_org"/>
+        <field name="probability">3</field>
+        <field name="impact">3</field>
+        <field name="response">avoid</field>
+        <field name="state">monitoring</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="kind">threat</field>
+        <field name="cost_impact" eval="30000"/>
+        <field name="schedule_impact" eval="7"/>
+        <field name="date_identified" eval="(DateTime.today() + relativedelta(days=-40)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>وصف الخطر وأسبابه المحتملة وتأثيره على أهداف المشروع.</p></field>
+        <field name="response_plan" type="html"><p>خطة الاستجابة: متابعة أسبوعية وتصعيد للجنة التوجيهية عند تحقق مؤشر الإنذار.</p></field>
+        <field name="contingency_plan" type="html"><p>تفعيل الخطة البديلة وطلب تمويل من الاحتياطي الإداري.</p></field>
+        <field name="residual_probability">1</field>
+        <field name="residual_impact">3</field>
+    </record>
+    <record id="demo_rk4" model="pmi.risk">
+        <field name="name">فرصة: إعادة استخدام مكونات منصة سابقة</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="category_id" ref="demo_rc_tech"/>
+        <field name="probability">2</field>
+        <field name="impact">4</field>
+        <field name="response">exploit</field>
+        <field name="state">analyzed</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="kind">opportunity</field>
+        <field name="cost_impact" eval="-40000"/>
+        <field name="schedule_impact" eval="-10"/>
+        <field name="date_identified" eval="(DateTime.today() + relativedelta(days=-40)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>وصف الخطر وأسبابه المحتملة وتأثيره على أهداف المشروع.</p></field>
+        <field name="response_plan" type="html"><p>خطة الاستجابة: متابعة أسبوعية وتصعيد للجنة التوجيهية عند تحقق مؤشر الإنذار.</p></field>
+        <field name="contingency_plan" type="html"><p>تفعيل الخطة البديلة وطلب تمويل من الاحتياطي الإداري.</p></field>
+    </record>
+    <record id="demo_rk5" model="pmi.risk">
+        <field name="name">تجاوز الميزانية بسبب ترحيل البيانات</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="category_id" ref="demo_rc_pm"/>
+        <field name="probability">5</field>
+        <field name="impact">4</field>
+        <field name="response">mitigate</field>
+        <field name="state">monitoring</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="kind">threat</field>
+        <field name="cost_impact" eval="300000"/>
+        <field name="schedule_impact" eval="30"/>
+        <field name="date_identified" eval="(DateTime.today() + relativedelta(days=-40)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>وصف الخطر وأسبابه المحتملة وتأثيره على أهداف المشروع.</p></field>
+        <field name="response_plan" type="html"><p>خطة الاستجابة: متابعة أسبوعية وتصعيد للجنة التوجيهية عند تحقق مؤشر الإنذار.</p></field>
+        <field name="contingency_plan" type="html"><p>تفعيل الخطة البديلة وطلب تمويل من الاحتياطي الإداري.</p></field>
+        <field name="trigger">تجاوز ساعات الاستشارات المخطط لها</field>
+        <field name="residual_probability">3</field>
+        <field name="residual_impact">4</field>
+    </record>
+    <record id="demo_rk6" model="pmi.risk">
+        <field name="name">مقاومة التغيير من مستخدمي المخازن</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="category_id" ref="demo_rc_org"/>
+        <field name="probability">4</field>
+        <field name="impact">3</field>
+        <field name="response">mitigate</field>
+        <field name="state">planned</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="kind">threat</field>
+        <field name="cost_impact" eval="50000"/>
+        <field name="schedule_impact" eval="14"/>
+        <field name="date_identified" eval="(DateTime.today() + relativedelta(days=-40)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>وصف الخطر وأسبابه المحتملة وتأثيره على أهداف المشروع.</p></field>
+        <field name="response_plan" type="html"><p>خطة الاستجابة: متابعة أسبوعية وتصعيد للجنة التوجيهية عند تحقق مؤشر الإنذار.</p></field>
+        <field name="contingency_plan" type="html"><p>تفعيل الخطة البديلة وطلب تمويل من الاحتياطي الإداري.</p></field>
+        <field name="residual_probability">2</field>
+        <field name="residual_impact">3</field>
+    </record>
+    <record id="demo_rk7" model="pmi.risk">
+        <field name="name">انقطاع الدعم من المورد</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="category_id" ref="demo_rc_ext"/>
+        <field name="probability">2</field>
+        <field name="impact">5</field>
+        <field name="response">transfer</field>
+        <field name="state">analyzed</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="kind">threat</field>
+        <field name="cost_impact" eval="200000"/>
+        <field name="schedule_impact" eval="20"/>
+        <field name="date_identified" eval="(DateTime.today() + relativedelta(days=-40)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>وصف الخطر وأسبابه المحتملة وتأثيره على أهداف المشروع.</p></field>
+        <field name="response_plan" type="html"><p>خطة الاستجابة: متابعة أسبوعية وتصعيد للجنة التوجيهية عند تحقق مؤشر الإنذار.</p></field>
+        <field name="contingency_plan" type="html"><p>تفعيل الخطة البديلة وطلب تمويل من الاحتياطي الإداري.</p></field>
+    </record>
+    <record id="demo_rk8" model="pmi.risk">
+        <field name="name">ارتفاع تكلفة الاستضافة بسبب سعر الصرف</field>
+        <field name="project_id" ref="demo_p3"/>
+        <field name="category_id" ref="demo_rc_ext"/>
+        <field name="probability">3</field>
+        <field name="impact">3</field>
+        <field name="response">accept</field>
+        <field name="state">identified</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="kind">threat</field>
+        <field name="cost_impact" eval="90000"/>
+        <field name="schedule_impact" eval="0"/>
+        <field name="date_identified" eval="(DateTime.today() + relativedelta(days=-40)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>وصف الخطر وأسبابه المحتملة وتأثيره على أهداف المشروع.</p></field>
+        <field name="response_plan" type="html"><p>خطة الاستجابة: متابعة أسبوعية وتصعيد للجنة التوجيهية عند تحقق مؤشر الإنذار.</p></field>
+        <field name="contingency_plan" type="html"><p>تفعيل الخطة البديلة وطلب تمويل من الاحتياطي الإداري.</p></field>
+    </record>
+    <record id="demo_rk9" model="pmi.risk">
+        <field name="name">قيود الامتثال لسيادة البيانات</field>
+        <field name="project_id" ref="demo_p3"/>
+        <field name="category_id" ref="demo_rc_org"/>
+        <field name="probability">3</field>
+        <field name="impact">5</field>
+        <field name="response">avoid</field>
+        <field name="state">analyzed</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="kind">threat</field>
+        <field name="cost_impact" eval="0"/>
+        <field name="schedule_impact" eval="45"/>
+        <field name="date_identified" eval="(DateTime.today() + relativedelta(days=-40)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=15)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>وصف الخطر وأسبابه المحتملة وتأثيره على أهداف المشروع.</p></field>
+        <field name="response_plan" type="html"><p>خطة الاستجابة: متابعة أسبوعية وتصعيد للجنة التوجيهية عند تحقق مؤشر الإنذار.</p></field>
+        <field name="contingency_plan" type="html"><p>تفعيل الخطة البديلة وطلب تمويل من الاحتياطي الإداري.</p></field>
+    </record>
+    <record id="demo_qc0" model="pmi.quality">
+        <field name="name">مراجعة التصميم</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="deliverable_id" ref="demo_dl2"/>
+        <field name="state">passed</field>
+        <field name="standard">ISO 25010</field>
+        <field name="criterion">لا توجد عيوب حرجة</field>
+        <field name="check_date" eval="(DateTime.today() + relativedelta(days=-10)).strftime('%Y-%m-%d')"/>
+        <field name="inspector_id" ref="base.user_admin"/>
+        <field name="defects" eval="0"/>
+    </record>
+    <record id="demo_qc1" model="pmi.quality">
+        <field name="name">اختبار الأداء للواجهات</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="deliverable_id" ref="demo_dl3"/>
+        <field name="state">pending</field>
+        <field name="standard">ISO 25010</field>
+        <field name="criterion">لا توجد عيوب حرجة</field>
+        <field name="check_date" eval="(DateTime.today() + relativedelta(days=-9)).strftime('%Y-%m-%d')"/>
+        <field name="inspector_id" ref="base.user_admin"/>
+        <field name="defects" eval="0"/>
+    </record>
+    <record id="demo_qc2" model="pmi.quality">
+        <field name="name">اختبار الأرصدة المرحلة</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="deliverable_id" ref="demo_dl6"/>
+        <field name="state">failed</field>
+        <field name="standard">ISO 25010</field>
+        <field name="criterion">لا توجد عيوب حرجة</field>
+        <field name="check_date" eval="(DateTime.today() + relativedelta(days=-8)).strftime('%Y-%m-%d')"/>
+        <field name="inspector_id" ref="base.user_admin"/>
+        <field name="defects" eval="7"/>
+    </record>
+    <record id="demo_cm0" model="pmi.communication">
+        <field name="name">تقرير حالة المشروع</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="frequency">monthly</field>
+        <field name="channel">report</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="next_date" eval="(DateTime.today() + relativedelta(days=7)).strftime('%Y-%m-%d')"/>
+        <field name="audience_ids" eval="[(6, 0, [ref('demo_pt_ceo'), ref('demo_pt_it')])]"/>
+        <field name="purpose" type="html"><p>إطلاع أصحاب المصلحة على التقدم والمخاطر والقرارات المطلوبة.</p></field>
+    </record>
+    <record id="demo_cm1" model="pmi.communication">
+        <field name="name">اجتماع اللجنة التوجيهية</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="frequency">quarterly</field>
+        <field name="channel">meeting</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="next_date" eval="(DateTime.today() + relativedelta(days=8)).strftime('%Y-%m-%d')"/>
+        <field name="audience_ids" eval="[(6, 0, [ref('demo_pt_ceo'), ref('demo_pt_it')])]"/>
+        <field name="purpose" type="html"><p>إطلاع أصحاب المصلحة على التقدم والمخاطر والقرارات المطلوبة.</p></field>
+    </record>
+    <record id="demo_cm2" model="pmi.communication">
+        <field name="name">نشرة التقدم للمستفيدين</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="frequency">biweekly</field>
+        <field name="channel">email</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="next_date" eval="(DateTime.today() + relativedelta(days=9)).strftime('%Y-%m-%d')"/>
+        <field name="audience_ids" eval="[(6, 0, [ref('demo_pt_ceo'), ref('demo_pt_it')])]"/>
+        <field name="purpose" type="html"><p>إطلاع أصحاب المصلحة على التقدم والمخاطر والقرارات المطلوبة.</p></field>
+    </record>
+    <record id="demo_cm3" model="pmi.communication">
+        <field name="name">اجتماع المتابعة الأسبوعي</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="frequency">weekly</field>
+        <field name="channel">meeting</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="next_date" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="audience_ids" eval="[(6, 0, [ref('demo_pt_ceo'), ref('demo_pt_it')])]"/>
+        <field name="purpose" type="html"><p>إطلاع أصحاب المصلحة على التقدم والمخاطر والقرارات المطلوبة.</p></field>
+    </record>
+    <record id="demo_tm0" model="pmi.team">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="employee_id" ref="demo_emp1"/>
+        <field name="role">مدير المشروع</field>
+        <field name="allocation" eval="50"/>
+        <field name="planned_hours" eval="400"/>
+        <field name="hourly_cost" eval="180"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_tm1" model="pmi.team">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="employee_id" ref="demo_emp2"/>
+        <field name="role">محلل أعمال</field>
+        <field name="allocation" eval="100"/>
+        <field name="planned_hours" eval="800"/>
+        <field name="hourly_cost" eval="120"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_tm2" model="pmi.team">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="employee_id" ref="demo_emp3"/>
+        <field name="role">مهندس برمجيات</field>
+        <field name="allocation" eval="100"/>
+        <field name="planned_hours" eval="1100"/>
+        <field name="hourly_cost" eval="110"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_tm3" model="pmi.team">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="employee_id" ref="demo_emp4"/>
+        <field name="role">مسؤول الجودة</field>
+        <field name="allocation" eval="60"/>
+        <field name="planned_hours" eval="300"/>
+        <field name="hourly_cost" eval="100"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_tm4" model="pmi.team">
+        <field name="project_id" ref="demo_p2"/>
+        <field name="employee_id" ref="demo_emp5"/>
+        <field name="role">مدير المشروع</field>
+        <field name="allocation" eval="70"/>
+        <field name="planned_hours" eval="600"/>
+        <field name="hourly_cost" eval="190"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_tm5" model="pmi.team">
+        <field name="project_id" ref="demo_p2"/>
+        <field name="employee_id" ref="demo_emp6"/>
+        <field name="role">مستشار مالي</field>
+        <field name="allocation" eval="100"/>
+        <field name="planned_hours" eval="900"/>
+        <field name="hourly_cost" eval="150"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_tm6" model="pmi.team">
+        <field name="project_id" ref="demo_p3"/>
+        <field name="employee_id" ref="demo_emp3"/>
+        <field name="role">مهندس بنية تحتية</field>
+        <field name="allocation" eval="40"/>
+        <field name="planned_hours" eval="300"/>
+        <field name="hourly_cost" eval="130"/>
+        <field name="date_start" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="date_end" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+    </record>
+    <record id="demo_is1" model="pmi.issue">
+        <field name="name">تعذر الوصول إلى بيئة الاختبار المشتركة</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="issue_type">technical</field>
+        <field name="priority">2</field>
+        <field name="state">inprogress</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="date_raised" eval="(DateTime.today() + relativedelta(days=-14)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>تفاصيل المشكلة وتأثيرها على سير العمل.</p></field>
+        <field name="risk_id" ref="demo_rk1"/>
+    </record>
+    <record id="demo_is2" model="pmi.issue">
+        <field name="name">عدم اكتمال وثيقة الربط من الجهة المعنية</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="issue_type">vendor</field>
+        <field name="priority">3</field>
+        <field name="state">escalated</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="date_raised" eval="(DateTime.today() + relativedelta(days=-14)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>تفاصيل المشكلة وتأثيرها على سير العمل.</p></field>
+        <field name="risk_id" ref="demo_rk1"/>
+    </record>
+    <record id="demo_is3" model="pmi.issue">
+        <field name="name">أخطاء في الأرصدة الافتتاحية المرحلة</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="issue_type">quality</field>
+        <field name="priority">3</field>
+        <field name="state">open</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="date_raised" eval="(DateTime.today() + relativedelta(days=-14)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=-3)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>تفاصيل المشكلة وتأثيرها على سير العمل.</p></field>
+    </record>
+    <record id="demo_is4" model="pmi.issue">
+        <field name="name">غياب مستخدمي المخازن عن جلسات التدريب</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="issue_type">resource</field>
+        <field name="priority">2</field>
+        <field name="state">open</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="date_raised" eval="(DateTime.today() + relativedelta(days=-14)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=-3)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>تفاصيل المشكلة وتأثيرها على سير العمل.</p></field>
+        <field name="risk_id" ref="demo_rk6"/>
+    </record>
+    <record id="demo_is5" model="pmi.issue">
+        <field name="name">تحديث شهادة الأمان</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="issue_type">technical</field>
+        <field name="priority">0</field>
+        <field name="state">resolved</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="date_raised" eval="(DateTime.today() + relativedelta(days=-14)).strftime('%Y-%m-%d')"/>
+        <field name="date_due" eval="(DateTime.today() + relativedelta(days=10)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>تفاصيل المشكلة وتأثيرها على سير العمل.</p></field>
+        <field name="date_resolved" eval="(DateTime.today() + relativedelta(days=-4)).strftime('%Y-%m-%d')"/>
+        <field name="resolution" type="html"><p>تم تجديد الشهادة وإعادة التشغيل.</p></field>
+    </record>
+    <record id="demo_cg1" model="pmi.change">
+        <field name="name">إضافة بوابة دفع إلكتروني</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="change_type">scope</field>
+        <field name="impact_cost" eval="85000"/>
+        <field name="impact_days" eval="14"/>
+        <field name="state">ccb</field>
+        <field name="priority">2</field>
+        <field name="requester_id" ref="base.user_admin"/>
+        <field name="date_request" eval="(DateTime.today() + relativedelta(days=-20)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>وصف التغيير المطلوب.</p></field>
+        <field name="justification" type="html"><p>مبررات التغيير والفائدة المتوقعة.</p></field>
+        <field name="impact_scope" type="html"><p>يتطلب تعديل نطاق العمل وإعادة التقدير.</p></field>
+    </record>
+    <record id="demo_cg2" model="pmi.change">
+        <field name="name">تقديم موعد الإطلاق أسبوعين</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="change_type">schedule</field>
+        <field name="impact_cost" eval="20000"/>
+        <field name="impact_days" eval="-14"/>
+        <field name="state">submitted</field>
+        <field name="priority">2</field>
+        <field name="requester_id" ref="base.user_admin"/>
+        <field name="date_request" eval="(DateTime.today() + relativedelta(days=-20)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>وصف التغيير المطلوب.</p></field>
+        <field name="justification" type="html"><p>مبررات التغيير والفائدة المتوقعة.</p></field>
+        <field name="impact_scope" type="html"><p>يتطلب تعديل نطاق العمل وإعادة التقدير.</p></field>
+    </record>
+    <record id="demo_cg3" model="pmi.change">
+        <field name="name">زيادة نطاق الترحيل ليشمل الأصول الثابتة</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="change_type">scope</field>
+        <field name="impact_cost" eval="220000"/>
+        <field name="impact_days" eval="20"/>
+        <field name="state">approved</field>
+        <field name="priority">2</field>
+        <field name="requester_id" ref="base.user_admin"/>
+        <field name="date_request" eval="(DateTime.today() + relativedelta(days=-20)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>وصف التغيير المطلوب.</p></field>
+        <field name="justification" type="html"><p>مبررات التغيير والفائدة المتوقعة.</p></field>
+        <field name="impact_scope" type="html"><p>يتطلب تعديل نطاق العمل وإعادة التقدير.</p></field>
+        <field name="decision_by" ref="base.user_admin"/>
+        <field name="decision_date" eval="(DateTime.today() + relativedelta(days=-8)).strftime('%Y-%m-%d')"/>
+        <field name="decision_notes" type="html"><p>قرار لجنة التغيير بعد دراسة الأثر.</p></field>
+    </record>
+    <record id="demo_cg4" model="pmi.change">
+        <field name="name">تعديل تقارير إضافية</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="change_type">scope</field>
+        <field name="impact_cost" eval="45000"/>
+        <field name="impact_days" eval="5"/>
+        <field name="state">implemented</field>
+        <field name="priority">2</field>
+        <field name="requester_id" ref="base.user_admin"/>
+        <field name="date_request" eval="(DateTime.today() + relativedelta(days=-20)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>وصف التغيير المطلوب.</p></field>
+        <field name="justification" type="html"><p>مبررات التغيير والفائدة المتوقعة.</p></field>
+        <field name="impact_scope" type="html"><p>يتطلب تعديل نطاق العمل وإعادة التقدير.</p></field>
+        <field name="decision_by" ref="base.user_admin"/>
+        <field name="decision_date" eval="(DateTime.today() + relativedelta(days=-8)).strftime('%Y-%m-%d')"/>
+        <field name="decision_notes" type="html"><p>قرار لجنة التغيير بعد دراسة الأثر.</p></field>
+    </record>
+    <record id="demo_cg5" model="pmi.change">
+        <field name="name">استبدال وحدة المخازن</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="change_type">scope</field>
+        <field name="impact_cost" eval="400000"/>
+        <field name="impact_days" eval="45"/>
+        <field name="state">rejected</field>
+        <field name="priority">2</field>
+        <field name="requester_id" ref="base.user_admin"/>
+        <field name="date_request" eval="(DateTime.today() + relativedelta(days=-20)).strftime('%Y-%m-%d')"/>
+        <field name="description" type="html"><p>وصف التغيير المطلوب.</p></field>
+        <field name="justification" type="html"><p>مبررات التغيير والفائدة المتوقعة.</p></field>
+        <field name="impact_scope" type="html"><p>يتطلب تعديل نطاق العمل وإعادة التقدير.</p></field>
+        <field name="decision_by" ref="base.user_admin"/>
+        <field name="decision_date" eval="(DateTime.today() + relativedelta(days=-8)).strftime('%Y-%m-%d')"/>
+        <field name="decision_notes" type="html"><p>قرار لجنة التغيير بعد دراسة الأثر.</p></field>
+    </record>
+    <record id="demo_mt1" model="pmi.meeting">
+        <field name="name">اجتماع انطلاق المشروع</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="meeting_type">kickoff</field>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-90, hour=10, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">held</field>
+        <field name="location">قاعة الاجتماعات الرئيسية</field>
+        <field name="chair_id" ref="base.user_admin"/>
+        <field name="attendee_ids" eval="[(6, 0, [ref('demo_pt_ceo'), ref('demo_pt_it'), ref('demo_pt_vendor1')])]"/>
+        <field name="agenda" type="html"><p>1) أهداف المشروع 2) الخطة 3) الأدوار</p></field>
+        <field name="minutes" type="html"><p>تم استعراض نطاق المشروع والجدول والأدوار.</p></field>
+        <field name="decisions" type="html"><p>اعتماد آلية التقارير الشهرية وتشكيل لجنة التغيير.</p></field>
+    </record>
+    <record id="demo_mt2" model="pmi.meeting">
+        <field name="name">اجتماع اللجنة التوجيهية - الربع الثاني</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="meeting_type">steering</field>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-5, hour=10, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">held</field>
+        <field name="chair_id" ref="base.user_admin"/>
+        <field name="attendee_ids" eval="[(6, 0, [ref('demo_pt_ceo'), ref('demo_pt_finance')])]"/>
+        <field name="minutes" type="html"><p>استعراض الأداء والمخاطر.</p></field>
+        <field name="decisions" type="html"><p>طلب خطة تعافي لتأخر الربط.</p></field>
+    </record>
+    <record id="demo_mt3" model="pmi.meeting">
+        <field name="name">اجتماع لجنة التغيير</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="meeting_type">ccb</field>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=4, hour=11, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">planned</field>
+        <field name="chair_id" ref="base.user_admin"/>
+    </record>
+    <record id="demo_mt4" model="pmi.meeting">
+        <field name="name">اجتماع المتابعة الأسبوعي - ERP</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="meeting_type">status</field>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=2, hour=9, minute=0, second=0)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        <field name="state">planned</field>
+        <field name="chair_id" ref="base.user_demo"/>
+    </record>
+    <record id="demo_ac0" model="pmi.action">
+        <field name="name">إعداد خطة تعافي للربط الوطني</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="state">inprogress</field>
+        <field name="due_date" eval="(DateTime.today() + relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="priority">2</field>
+        <field name="meeting_id" ref="demo_mt2"/>
+    </record>
+    <record id="demo_ac1" model="pmi.action">
+        <field name="name">مراجعة تقدير بوابة الدفع</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="state">open</field>
+        <field name="due_date" eval="(DateTime.today() + relativedelta(days=9)).strftime('%Y-%m-%d')"/>
+        <field name="priority">2</field>
+        <field name="meeting_id" ref="demo_mt2"/>
+    </record>
+    <record id="demo_ac2" model="pmi.action">
+        <field name="name">تحديث سجل المخاطر</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="state">done</field>
+        <field name="due_date" eval="(DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')"/>
+        <field name="priority">2</field>
+        <field name="meeting_id" ref="demo_mt1"/>
+    </record>
+    <record id="demo_ac3" model="pmi.action">
+        <field name="name">معالجة أخطاء الأرصدة</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="state">open</field>
+        <field name="due_date" eval="(DateTime.today() + relativedelta(days=-2)).strftime('%Y-%m-%d')"/>
+        <field name="priority">2</field>
+    </record>
+    <record id="demo_rp1" model="pmi.report">
+        <field name="name">تقرير الحالة - الشهر الماضي</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-35)).strftime('%Y-%m-%d')"/>
+        <field name="state">approved</field>
+        <field name="overall_rag">green</field>
+        <field name="schedule_rag">green</field>
+        <field name="cost_rag">green</field>
+        <field name="scope_rag">green</field>
+        <field name="risk_rag">amber</field>
+        <field name="progress" eval="28"/>
+        <field name="pv" eval="240000"/>
+        <field name="ev" eval="252000"/>
+        <field name="ac" eval="235000"/>
+        <field name="cpi" eval="1.07"/>
+        <field name="spi" eval="1.05"/>
+        <field name="summary" type="html"><p>المشروع يسير وفق الخطة مع بدء أعمال التطوير.</p></field>
+        <field name="accomplishments" type="html"><p>اعتماد التصميم وبدء تطوير الواجهات الخلفية.</p></field>
+        <field name="next_steps" type="html"><p>إكمال واجهات الخدمات وبدء بوابة المستفيدين.</p></field>
+    </record>
+    <record id="demo_rp2" model="pmi.report">
+        <field name="name">تقرير الحالة - الشهر الحالي</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-3)).strftime('%Y-%m-%d')"/>
+        <field name="state">submitted</field>
+        <field name="overall_rag">amber</field>
+        <field name="schedule_rag">amber</field>
+        <field name="cost_rag">green</field>
+        <field name="scope_rag">amber</field>
+        <field name="risk_rag">red</field>
+        <field name="progress" eval="48"/>
+        <field name="pv" eval="520000"/>
+        <field name="ev" eval="432000"/>
+        <field name="ac" eval="430000"/>
+        <field name="cpi" eval="1.0"/>
+        <field name="spi" eval="0.83"/>
+        <field name="summary" type="html"><p>تأخر طفيف بسبب الاعتماد على الجهة المعنية في الربط الوطني.</p></field>
+        <field name="accomplishments" type="html"><p>اكتمال 75٪ من الواجهات الخلفية.</p></field>
+        <field name="next_steps" type="html"><p>تنفيذ خطة التعافي للربط.</p></field>
+        <field name="issues_text" type="html"><p>عدم اكتمال وثيقة الربط.</p></field>
+        <field name="decisions_needed" type="html"><p>اعتماد طلب التغيير الخاص ببوابة الدفع.</p></field>
+    </record>
+    <record id="demo_rp3" model="pmi.report">
+        <field name="name">تقرير الحالة - ERP</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-4)).strftime('%Y-%m-%d')"/>
+        <field name="state">submitted</field>
+        <field name="overall_rag">red</field>
+        <field name="schedule_rag">red</field>
+        <field name="cost_rag">red</field>
+        <field name="scope_rag">amber</field>
+        <field name="risk_rag">red</field>
+        <field name="progress" eval="52"/>
+        <field name="pv" eval="1700000"/>
+        <field name="ev" eval="1250000"/>
+        <field name="ac" eval="2100000"/>
+        <field name="cpi" eval="0.6"/>
+        <field name="spi" eval="0.74"/>
+        <field name="summary" type="html"><p>تجاوز في التكلفة وتأخر في الجدول بسبب أعمال الترحيل.</p></field>
+        <field name="decisions_needed" type="html"><p>اعتماد تمويل إضافي أو تقليص النطاق.</p></field>
+    </record>
+    <record id="demo_sn_p1_0" model="pmi.snapshot">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-150)).strftime('%Y-%m-%d')"/>
+        <field name="bac" eval="900000"/>
+        <field name="pv" eval="0"/>
+        <field name="ev" eval="0"/>
+        <field name="ac" eval="0"/>
+        <field name="cpi" eval="0"/>
+        <field name="spi" eval="0"/>
+        <field name="eac" eval="900000"/>
+        <field name="progress" eval="0.0"/>
+    </record>
+    <record id="demo_sn_p1_1" model="pmi.snapshot">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-120)).strftime('%Y-%m-%d')"/>
+        <field name="bac" eval="900000"/>
+        <field name="pv" eval="50000"/>
+        <field name="ev" eval="45000"/>
+        <field name="ac" eval="40000"/>
+        <field name="cpi" eval="1.12"/>
+        <field name="spi" eval="0.9"/>
+        <field name="eac" eval="800000.0"/>
+        <field name="progress" eval="5.0"/>
+    </record>
+    <record id="demo_sn_p1_2" model="pmi.snapshot">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="bac" eval="900000"/>
+        <field name="pv" eval="120000"/>
+        <field name="ev" eval="100000"/>
+        <field name="ac" eval="110000"/>
+        <field name="cpi" eval="0.91"/>
+        <field name="spi" eval="0.83"/>
+        <field name="eac" eval="990000.0"/>
+        <field name="progress" eval="11.1"/>
+    </record>
+    <record id="demo_sn_p1_3" model="pmi.snapshot">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')"/>
+        <field name="bac" eval="900000"/>
+        <field name="pv" eval="240000"/>
+        <field name="ev" eval="252000"/>
+        <field name="ac" eval="235000"/>
+        <field name="cpi" eval="1.07"/>
+        <field name="spi" eval="1.05"/>
+        <field name="eac" eval="839286.0"/>
+        <field name="progress" eval="28.0"/>
+    </record>
+    <record id="demo_sn_p1_4" model="pmi.snapshot">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-30)).strftime('%Y-%m-%d')"/>
+        <field name="bac" eval="900000"/>
+        <field name="pv" eval="380000"/>
+        <field name="ev" eval="340000"/>
+        <field name="ac" eval="330000"/>
+        <field name="cpi" eval="1.03"/>
+        <field name="spi" eval="0.89"/>
+        <field name="eac" eval="873529.0"/>
+        <field name="progress" eval="37.8"/>
+    </record>
+    <record id="demo_sn_p1_5" model="pmi.snapshot">
+        <field name="project_id" ref="demo_p1"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-3)).strftime('%Y-%m-%d')"/>
+        <field name="bac" eval="900000"/>
+        <field name="pv" eval="520000"/>
+        <field name="ev" eval="432000"/>
+        <field name="ac" eval="430000"/>
+        <field name="cpi" eval="1.0"/>
+        <field name="spi" eval="0.83"/>
+        <field name="eac" eval="895833.0"/>
+        <field name="progress" eval="48.0"/>
+    </record>
+    <record id="demo_sn_p2_0" model="pmi.snapshot">
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-150)).strftime('%Y-%m-%d')"/>
+        <field name="bac" eval="2400000"/>
+        <field name="pv" eval="100000"/>
+        <field name="ev" eval="90000"/>
+        <field name="ac" eval="100000"/>
+        <field name="cpi" eval="0.9"/>
+        <field name="spi" eval="0.9"/>
+        <field name="eac" eval="2666667.0"/>
+        <field name="progress" eval="3.8"/>
+    </record>
+    <record id="demo_sn_p2_1" model="pmi.snapshot">
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-120)).strftime('%Y-%m-%d')"/>
+        <field name="bac" eval="2400000"/>
+        <field name="pv" eval="400000"/>
+        <field name="ev" eval="380000"/>
+        <field name="ac" eval="600000"/>
+        <field name="cpi" eval="0.63"/>
+        <field name="spi" eval="0.95"/>
+        <field name="eac" eval="3789474.0"/>
+        <field name="progress" eval="15.8"/>
+    </record>
+    <record id="demo_sn_p2_2" model="pmi.snapshot">
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="bac" eval="2400000"/>
+        <field name="pv" eval="800000"/>
+        <field name="ev" eval="650000"/>
+        <field name="ac" eval="1000000"/>
+        <field name="cpi" eval="0.65"/>
+        <field name="spi" eval="0.81"/>
+        <field name="eac" eval="3692308.0"/>
+        <field name="progress" eval="27.1"/>
+    </record>
+    <record id="demo_sn_p2_3" model="pmi.snapshot">
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')"/>
+        <field name="bac" eval="2400000"/>
+        <field name="pv" eval="1200000"/>
+        <field name="ev" eval="900000"/>
+        <field name="ac" eval="1500000"/>
+        <field name="cpi" eval="0.6"/>
+        <field name="spi" eval="0.75"/>
+        <field name="eac" eval="4000000.0"/>
+        <field name="progress" eval="37.5"/>
+    </record>
+    <record id="demo_sn_p2_4" model="pmi.snapshot">
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-30)).strftime('%Y-%m-%d')"/>
+        <field name="bac" eval="2400000"/>
+        <field name="pv" eval="1500000"/>
+        <field name="ev" eval="1100000"/>
+        <field name="ac" eval="1800000"/>
+        <field name="cpi" eval="0.61"/>
+        <field name="spi" eval="0.73"/>
+        <field name="eac" eval="3927273.0"/>
+        <field name="progress" eval="45.8"/>
+    </record>
+    <record id="demo_sn_p2_5" model="pmi.snapshot">
+        <field name="project_id" ref="demo_p2"/>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-3)).strftime('%Y-%m-%d')"/>
+        <field name="bac" eval="2400000"/>
+        <field name="pv" eval="1700000"/>
+        <field name="ev" eval="1250000"/>
+        <field name="ac" eval="2100000"/>
+        <field name="cpi" eval="0.6"/>
+        <field name="spi" eval="0.74"/>
+        <field name="eac" eval="4032000.0"/>
+        <field name="progress" eval="52.1"/>
+    </record>
+    <function model="pmi.gate" name="write">
+        <value model="pmi.gate" search="[('project_id', '=', ref('demo_p1')), ('phase', 'in', ['initiating', 'planning'])]"/>
+        <value eval="{'state': 'approved', 'decision_date': (DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')}"/>
+    </function>
+    <function model="pmi.gate.line" name="write">
+        <value model="pmi.gate.line" search="[('gate_id.project_id', '=', ref('demo_p1')), ('gate_id.phase', 'in', ['initiating', 'planning'])]"/>
+        <value eval="{'done': True}"/>
+    </function>
+    <function model="pmi.gate" name="write">
+        <value model="pmi.gate" search="[('project_id', '=', ref('demo_p2')), ('phase', 'in', ['initiating', 'planning'])]"/>
+        <value eval="{'state': 'approved', 'decision_date': (DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')}"/>
+    </function>
+    <function model="pmi.gate.line" name="write">
+        <value model="pmi.gate.line" search="[('gate_id.project_id', '=', ref('demo_p2')), ('gate_id.phase', 'in', ['initiating', 'planning'])]"/>
+        <value eval="{'done': True}"/>
+    </function>
+    <function model="pmi.gate" name="write">
+        <value model="pmi.gate" search="[('project_id', '=', ref('demo_p3')), ('phase', 'in', ['initiating'])]"/>
+        <value eval="{'state': 'approved', 'decision_date': (DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')}"/>
+    </function>
+    <function model="pmi.gate.line" name="write">
+        <value model="pmi.gate.line" search="[('gate_id.project_id', '=', ref('demo_p3')), ('gate_id.phase', 'in', ['initiating'])]"/>
+        <value eval="{'done': True}"/>
+    </function>
+    <function model="pmi.gate" name="write">
+        <value model="pmi.gate" search="[('project_id', '=', ref('demo_p3')), ('phase', 'in', ['planning'])]"/>
+        <value eval="{'state': 'review', 'decision_date': (DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')}"/>
+    </function>
+    <function model="pmi.gate" name="write">
+        <value model="pmi.gate" search="[('project_id', '=', ref('demo_p5')), ('phase', 'in', ['initiating', 'planning', 'executing', 'monitoring'])]"/>
+        <value eval="{'state': 'approved', 'decision_date': (DateTime.today() + relativedelta(days=-60)).strftime('%Y-%m-%d')}"/>
+    </function>
+    <function model="pmi.gate.line" name="write">
+        <value model="pmi.gate.line" search="[('gate_id.project_id', '=', ref('demo_p5')), ('gate_id.phase', 'in', ['initiating', 'planning', 'executing', 'monitoring'])]"/>
+        <value eval="{'done': True}"/>
+    </function>
+    <record id="demo_cl5" model="pmi.closure">
+        <field name="name">تقرير إغلاق مشروع الأرشفة الإلكترونية</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="state">approved</field>
+        <field name="date" eval="(DateTime.today() + relativedelta(days=-30)).strftime('%Y-%m-%d')"/>
+        <field name="acceptance_by" ref="demo_pt_ceo"/>
+        <field name="acceptance_date" eval="(DateTime.today() + relativedelta(days=-32)).strftime('%Y-%m-%d')"/>
+        <field name="chk_deliverables" eval="True"/>
+        <field name="chk_contracts" eval="True"/>
+        <field name="chk_resources" eval="True"/>
+        <field name="chk_documents" eval="True"/>
+        <field name="chk_lessons" eval="True"/>
+        <field name="summary" type="html"><p>تم تسليم الأرشيف الإلكتروني كاملاً وتدريب المستخدمين بنجاح.</p></field>
+        <field name="objectives_result" type="html"><p>تحققت جميع الأهداف باستثناء مؤشر سرعة الفهرسة (تحقق 90٪).</p></field>
+        <field name="outstanding" type="html"><p>لا توجد بنود معلقة.</p></field>
+        <field name="recommendations" type="html"><p>اعتماد منهجية المسح المرحلي في المشاريع المماثلة.</p></field>
+    </record>
+    <record id="demo_ls0" model="pmi.lesson">
+        <field name="name">الاتفاق المبكر على معايير الفهرسة وفّر وقتاً كبيراً</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="category">success</field>
+        <field name="phase">planning</field>
+        <field name="knowledge_area">scope</field>
+        <field name="state">validated</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="description" type="html"><p>تفاصيل الدرس وأثره.</p></field>
+        <field name="recommendation" type="html"><p>توصية للمشاريع القادمة.</p></field>
+    </record>
+    <record id="demo_ls1" model="pmi.lesson">
+        <field name="name">ضعف تقدير زمن المسح الضوئي أدى لتأخر المرحلة الثانية</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="category">failure</field>
+        <field name="phase">executing</field>
+        <field name="knowledge_area">schedule</field>
+        <field name="state">validated</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="description" type="html"><p>تفاصيل الدرس وأثره.</p></field>
+        <field name="recommendation" type="html"><p>توصية للمشاريع القادمة.</p></field>
+    </record>
+    <record id="demo_ls2" model="pmi.lesson">
+        <field name="name">إشراك المستخدمين الرئيسيين من البداية رفع نسبة التبني</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="category">success</field>
+        <field name="phase">initiating</field>
+        <field name="knowledge_area">stakeholder</field>
+        <field name="state">validated</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="description" type="html"><p>تفاصيل الدرس وأثره.</p></field>
+        <field name="recommendation" type="html"><p>توصية للمشاريع القادمة.</p></field>
+    </record>
+    <record id="demo_ls3" model="pmi.lesson">
+        <field name="name">اعتماد تقدير مبني على بيانات تاريخية للمشاريع المماثلة</field>
+        <field name="project_id" ref="demo_p5"/>
+        <field name="category">improve</field>
+        <field name="phase">planning</field>
+        <field name="knowledge_area">cost</field>
+        <field name="state">validated</field>
+        <field name="owner_id" ref="base.user_admin"/>
+        <field name="description" type="html"><p>تفاصيل الدرس وأثره.</p></field>
+        <field name="recommendation" type="html"><p>توصية للمشاريع القادمة.</p></field>
+    </record>
+    <record id="demo_bs1" model="pmi.baseline">
+        <field name="name">خط الأساس v1 - منصة الخدمات الإلكترونية</field>
+        <field name="project_id" ref="demo_p1"/>
+        <field name="baseline_date" eval="(DateTime.today() + relativedelta(days=-85)).strftime('%Y-%m-%d')"/>
+        <field name="planned_start" eval="(DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d')"/>
+        <field name="planned_end" eval="(DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')"/>
+        <field name="bac" eval="900000"/>
+        <field name="task_count" eval="11"/>
+        <field name="milestone_count" eval="4"/>
+    </record>
+    <record id="demo_bs2" model="pmi.baseline">
+        <field name="name">خط الأساس v1 - ERP</field>
+        <field name="project_id" ref="demo_p2"/>
+        <field name="baseline_date" eval="(DateTime.today() + relativedelta(days=-145)).strftime('%Y-%m-%d')"/>
+        <field name="planned_start" eval="(DateTime.today() + relativedelta(days=-150)).strftime('%Y-%m-%d')"/>
+        <field name="planned_end" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="bac" eval="2400000"/>
+        <field name="task_count" eval="9"/>
+        <field name="milestone_count" eval="3"/>
+    </record>
+    <function model="project.project" name="write">
+        <value eval="[ref('demo_p1')]"/>
+        <value eval="{'pmi_baseline_start': (DateTime.today() + relativedelta(days=-90)).strftime('%Y-%m-%d'), 'pmi_baseline_end': (DateTime.today() + relativedelta(days=60)).strftime('%Y-%m-%d')}"/>
+    </function>
+    <function model="project.project" name="write">
+        <value eval="[ref('demo_p2')]"/>
+        <value eval="{'pmi_baseline_start': (DateTime.today() + relativedelta(days=-150)).strftime('%Y-%m-%d'), 'pmi_baseline_end': (DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')}"/>
+    </function>
+</odoo>

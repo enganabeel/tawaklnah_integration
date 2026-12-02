@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <data noupdate="1">
+        <record id="rule_pmi_portfolio_company" model="ir.rule">
+            <field name="name">pmi.portfolio multi-company</field>
+            <field name="model_id" ref="model_pmi_portfolio"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_program_company" model="ir.rule">
+            <field name="name">pmi.program multi-company</field>
+            <field name="model_id" ref="model_pmi_program"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_initiative_company" model="ir.rule">
+            <field name="name">pmi.initiative multi-company</field>
+            <field name="model_id" ref="model_pmi_initiative"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_request_company" model="ir.rule">
+            <field name="name">pmi.request multi-company</field>
+            <field name="model_id" ref="model_pmi_request"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_procurement_company" model="ir.rule">
+            <field name="name">pmi.procurement multi-company</field>
+            <field name="model_id" ref="model_pmi_procurement"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_proposal_company" model="ir.rule">
+            <field name="name">pmi.proposal multi-company</field>
+            <field name="model_id" ref="model_pmi_proposal"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_contract_company" model="ir.rule">
+            <field name="name">pmi.contract multi-company</field>
+            <field name="model_id" ref="model_pmi_contract"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_charter_company" model="ir.rule">
+            <field name="name">pmi.charter multi-company</field>
+            <field name="model_id" ref="model_pmi_charter"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_stakeholder_company" model="ir.rule">
+            <field name="name">pmi.stakeholder multi-company</field>
+            <field name="model_id" ref="model_pmi_stakeholder"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_assumption_company" model="ir.rule">
+            <field name="name">pmi.assumption multi-company</field>
+            <field name="model_id" ref="model_pmi_assumption"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_goal_company" model="ir.rule">
+            <field name="name">pmi.goal multi-company</field>
+            <field name="model_id" ref="model_pmi_goal"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_stakeholder_role_company" model="ir.rule">
+            <field name="name">pmi.stakeholder.role multi-company</field>
+            <field name="model_id" ref="model_pmi_stakeholder_role"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_contract_type_company" model="ir.rule">
+            <field name="name">pmi.contract.type multi-company</field>
+            <field name="model_id" ref="model_pmi_contract_type"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_risk_category_company" model="ir.rule">
+            <field name="name">pmi.risk.category multi-company</field>
+            <field name="model_id" ref="model_pmi_risk_category"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_requirement_company" model="ir.rule">
+            <field name="name">pmi.requirement multi-company</field>
+            <field name="model_id" ref="model_pmi_requirement"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_deliverable_company" model="ir.rule">
+            <field name="name">pmi.deliverable multi-company</field>
+            <field name="model_id" ref="model_pmi_deliverable"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_milestone_company" model="ir.rule">
+            <field name="name">pmi.milestone multi-company</field>
+            <field name="model_id" ref="model_pmi_milestone"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_baseline_company" model="ir.rule">
+            <field name="name">pmi.baseline multi-company</field>
+            <field name="model_id" ref="model_pmi_baseline"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_budget_line_company" model="ir.rule">
+            <field name="name">pmi.budget.line multi-company</field>
+            <field name="model_id" ref="model_pmi_budget_line"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_cost_company" model="ir.rule">
+            <field name="name">pmi.cost multi-company</field>
+            <field name="model_id" ref="model_pmi_cost"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_risk_company" model="ir.rule">
+            <field name="name">pmi.risk multi-company</field>
+            <field name="model_id" ref="model_pmi_risk"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_quality_company" model="ir.rule">
+            <field name="name">pmi.quality multi-company</field>
+            <field name="model_id" ref="model_pmi_quality"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_communication_company" model="ir.rule">
+            <field name="name">pmi.communication multi-company</field>
+            <field name="model_id" ref="model_pmi_communication"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_team_company" model="ir.rule">
+            <field name="name">pmi.team multi-company</field>
+            <field name="model_id" ref="model_pmi_team"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_issue_company" model="ir.rule">
+            <field name="name">pmi.issue multi-company</field>
+            <field name="model_id" ref="model_pmi_issue"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_change_company" model="ir.rule">
+            <field name="name">pmi.change multi-company</field>
+            <field name="model_id" ref="model_pmi_change"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_meeting_company" model="ir.rule">
+            <field name="name">pmi.meeting multi-company</field>
+            <field name="model_id" ref="model_pmi_meeting"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_action_company" model="ir.rule">
+            <field name="name">pmi.action multi-company</field>
+            <field name="model_id" ref="model_pmi_action"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_payment_company" model="ir.rule">
+            <field name="name">pmi.payment multi-company</field>
+            <field name="model_id" ref="model_pmi_payment"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_report_company" model="ir.rule">
+            <field name="name">pmi.report multi-company</field>
+            <field name="model_id" ref="model_pmi_report"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_snapshot_company" model="ir.rule">
+            <field name="name">pmi.snapshot multi-company</field>
+            <field name="model_id" ref="model_pmi_snapshot"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_gate_company" model="ir.rule">
+            <field name="name">pmi.gate multi-company</field>
+            <field name="model_id" ref="model_pmi_gate"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_gate_line_company" model="ir.rule">
+            <field name="name">pmi.gate.line multi-company</field>
+            <field name="model_id" ref="model_pmi_gate_line"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_lesson_company" model="ir.rule">
+            <field name="name">pmi.lesson multi-company</field>
+            <field name="model_id" ref="model_pmi_lesson"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_pmi_closure_company" model="ir.rule">
+            <field name="name">pmi.closure multi-company</field>
+            <field name="model_id" ref="model_pmi_closure"/>
+            <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

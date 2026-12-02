@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_pmi_root" name="Project Management (PMI)" sequence="40" groups="pmi_project_management.group_pmi_user" web_icon="pmi_project_management,static/description/icon.png"/>
+    <menuitem id="menu_pmi_dashboard" name="Dashboard" parent="menu_pmi_root" sequence="1" action="action_pmi_dashboard" groups="pmi_project_management.group_pmi_user"/>
+    <menuitem id="menu_pmi_g_strategy" name="Portfolio Management" parent="menu_pmi_root" sequence="5" groups="pmi_project_management.group_pmi_user"/>
+    <menuitem id="menu_pmi_g_projects" name="Projects" parent="menu_pmi_root" sequence="10" groups="pmi_project_management.group_pmi_user"/>
+    <menuitem id="menu_pmi_g_initiating" name="1. Initiating" parent="menu_pmi_root" sequence="20" groups="pmi_project_management.group_pmi_user"/>
+    <menuitem id="menu_pmi_g_procurement" name="Procurement &amp; Contracts" parent="menu_pmi_root" sequence="25" groups="pmi_project_management.group_pmi_user"/>
+    <menuitem id="menu_pmi_g_planning" name="2. Planning" parent="menu_pmi_root" sequence="30" groups="pmi_project_management.group_pmi_user"/>
+    <menuitem id="menu_pmi_g_executing" name="3. Executing" parent="menu_pmi_root" sequence="40" groups="pmi_project_management.group_pmi_user"/>
+    <menuitem id="menu_pmi_g_monitoring" name="4. Monitoring &amp; Controlling" parent="menu_pmi_root" sequence="50" groups="pmi_project_management.group_pmi_user"/>
+    <menuitem id="menu_pmi_g_closing" name="5. Closing" parent="menu_pmi_root" sequence="60" groups="pmi_project_management.group_pmi_user"/>
+    <menuitem id="menu_pmi_g_config" name="Configuration" parent="menu_pmi_root" sequence="90" groups="pmi_project_management.group_pmi_manager"/>
+    <menuitem id="menu_pmi_portfolio" name="Portfolios" parent="menu_pmi_g_strategy" sequence="10" action="action_pmi_portfolio"/>
+    <menuitem id="menu_pmi_program" name="Programs" parent="menu_pmi_g_strategy" sequence="20" action="action_pmi_program"/>
+    <menuitem id="menu_pmi_initiative" name="Initiatives" parent="menu_pmi_g_strategy" sequence="30" action="action_pmi_initiative"/>
+    <menuitem id="menu_pmi_project" name="All Projects" parent="menu_pmi_g_projects" sequence="10" action="action_pmi_project"/>
+    <menuitem id="menu_pmi_gantt" name="Gantt Timeline" parent="menu_pmi_g_projects" sequence="20" action="action_pmi_gantt"/>
+    <menuitem id="menu_pmi_task" name="All Tasks (WBS)" parent="menu_pmi_g_projects" sequence="30" action="action_pmi_task"/>
+    <menuitem id="menu_pmi_request" name="Project Requests" parent="menu_pmi_g_initiating" sequence="10" action="action_pmi_request"/>
+    <menuitem id="menu_pmi_charter" name="Project Charters" parent="menu_pmi_g_initiating" sequence="20" action="action_pmi_charter"/>
+    <menuitem id="menu_pmi_stakeholder" name="Stakeholder Register" parent="menu_pmi_g_initiating" sequence="30" action="action_pmi_stakeholder"/>
+    <menuitem id="menu_pmi_assumption" name="Assumptions &amp; Constraints Log" parent="menu_pmi_g_initiating" sequence="40" action="action_pmi_assumption"/>
+    <menuitem id="menu_pmi_goal" name="Project Objectives" parent="menu_pmi_g_initiating" sequence="50" action="action_pmi_goal"/>
+    <menuitem id="menu_pmi_procurement" name="RFI / RFQ / RFP" parent="menu_pmi_g_procurement" sequence="10" action="action_pmi_procurement"/>
+    <menuitem id="menu_pmi_contract" name="Contracts" parent="menu_pmi_g_procurement" sequence="20" action="action_pmi_contract"/>
+    <menuitem id="menu_pmi_payment" name="Payment Certificates" parent="menu_pmi_g_procurement" sequence="30" action="action_pmi_payment"/>
+    <menuitem id="menu_pmi_requirement" name="Requirements Traceability" parent="menu_pmi_g_planning" sequence="10" action="action_pmi_requirement"/>
+    <menuitem id="menu_pmi_deliverable" name="Deliverables" parent="menu_pmi_g_planning" sequence="20" action="action_pmi_deliverable"/>
+    <menuitem id="menu_pmi_milestone" name="Milestones" parent="menu_pmi_g_planning" sequence="30" action="action_pmi_milestone"/>
+    <menuitem id="menu_pmi_baseline" name="Baselines" parent="menu_pmi_g_planning" sequence="40" action="action_pmi_baseline"/>
+    <menuitem id="menu_pmi_budget" name="Cost Plan (Budget)" parent="menu_pmi_g_planning" sequence="50" action="action_pmi_budget"/>
+    <menuitem id="menu_pmi_risk" name="Risk Register" parent="menu_pmi_g_planning" sequence="60" action="action_pmi_risk"/>
+    <menuitem id="menu_pmi_quality" name="Quality Management" parent="menu_pmi_g_planning" sequence="70" action="action_pmi_quality"/>
+    <menuitem id="menu_pmi_communication" name="Communication Plan" parent="menu_pmi_g_planning" sequence="80" action="action_pmi_communication"/>
+    <menuitem id="menu_pmi_team" name="Project Team &amp; Resources" parent="menu_pmi_g_planning" sequence="90" action="action_pmi_team"/>
+    <menuitem id="menu_pmi_issue" name="Issue Log" parent="menu_pmi_g_executing" sequence="10" action="action_pmi_issue"/>
+    <menuitem id="menu_pmi_change" name="Change Requests (CCB)" parent="menu_pmi_g_executing" sequence="20" action="action_pmi_change"/>
+    <menuitem id="menu_pmi_meeting" name="Meetings &amp; Minutes" parent="menu_pmi_g_executing" sequence="30" action="action_pmi_meeting"/>
+    <menuitem id="menu_pmi_action" name="Action Items" parent="menu_pmi_g_executing" sequence="40" action="action_pmi_action"/>
+    <menuitem id="menu_pmi_cost" name="Actual Costs" parent="menu_pmi_g_executing" sequence="50" action="action_pmi_cost"/>
+    <menuitem id="menu_pmi_report" name="Status Reports" parent="menu_pmi_g_monitoring" sequence="10" action="action_pmi_report"/>
+    <menuitem id="menu_pmi_gate" name="Phase Gates" parent="menu_pmi_g_monitoring" sequence="20" action="action_pmi_gate"/>
+    <menuitem id="menu_pmi_snapshot" name="EVM History" parent="menu_pmi_g_monitoring" sequence="30" action="action_pmi_snapshot"/>
+    <menuitem id="menu_pmi_risk_matrix" name="Risk Matrix (Heat Map)" parent="menu_pmi_g_monitoring" sequence="40" action="action_pmi_risk_matrix"/>
+    <menuitem id="menu_pmi_stakeholder_grid" name="Stakeholder Power/Interest" parent="menu_pmi_g_monitoring" sequence="50" action="action_pmi_stakeholder_grid"/>
+    <menuitem id="menu_pmi_closure" name="Closure Reports" parent="menu_pmi_g_closing" sequence="10" action="action_pmi_closure"/>
+    <menuitem id="menu_pmi_lesson" name="Lessons Learned" parent="menu_pmi_g_closing" sequence="20" action="action_pmi_lesson"/>
+    <menuitem id="menu_pmi_stakeholder_role" name="Stakeholder Roles" parent="menu_pmi_g_config" sequence="10" action="action_pmi_stakeholder_role"/>
+    <menuitem id="menu_pmi_contract_type" name="Contract Types" parent="menu_pmi_g_config" sequence="20" action="action_pmi_contract_type"/>
+    <menuitem id="menu_pmi_risk_category" name="Risk Categories" parent="menu_pmi_g_config" sequence="30" action="action_pmi_risk_category"/>
+</odoo>

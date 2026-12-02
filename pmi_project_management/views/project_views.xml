@@ -1,0 +1,407 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_pmi_project_form" model="ir.ui.view">
+        <field name="name">project.project.pmi.form</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_pmi_next_phase" type="object" string="Next Phase" class="btn-primary" invisible="pmi_phase in ('closing', 'closed')"/>
+                <button name="action_pmi_set_baseline" type="object" string="Set Baseline" invisible="pmi_phase == 'initiating'"/>
+                <button name="action_pmi_snapshot" type="object" string="Take EVM Snapshot"/>
+                <field name="pmi_phase" widget="statusbar" statusbar_visible="initiating,planning,executing,monitoring,closing,closed"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" type="object" name="action_open_pmi_risk" icon="fa-exclamation-triangle" groups="pmi_project_management.group_pmi_user">
+                    <field name="pmi_risk_count" widget="statinfo" string="Risks"/>
+                </button>
+                <button class="oe_stat_button" type="object" name="action_open_pmi_issue" icon="fa-bug" groups="pmi_project_management.group_pmi_user">
+                    <field name="pmi_issue_count" widget="statinfo" string="Issues"/>
+                </button>
+                <button class="oe_stat_button" type="object" name="action_open_pmi_change" icon="fa-exchange" groups="pmi_project_management.group_pmi_user">
+                    <field name="pmi_change_count" widget="statinfo" string="Changes"/>
+                </button>
+                <button class="oe_stat_button" type="object" name="action_open_pmi_deliverable" icon="fa-cubes" groups="pmi_project_management.group_pmi_user">
+                    <field name="pmi_deliverable_count" widget="statinfo" string="Deliverables"/>
+                </button>
+                <button class="oe_stat_button" type="object" name="action_open_pmi_milestone" icon="fa-flag-checkered" groups="pmi_project_management.group_pmi_user">
+                    <field name="pmi_milestone_count" widget="statinfo" string="Milestones"/>
+                </button>
+                <button class="oe_stat_button" type="object" name="action_open_pmi_cost" icon="fa-money" groups="pmi_project_management.group_pmi_user">
+                    <field name="pmi_cost_count" widget="statinfo" string="Costs"/>
+                </button>
+                <button class="oe_stat_button" type="object" name="action_open_pmi_report" icon="fa-file-text-o" groups="pmi_project_management.group_pmi_user">
+                    <field name="pmi_report_count" widget="statinfo" string="Reports"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="PMI Control" name="pmi_summary" groups="pmi_project_management.group_pmi_user">
+                    <group>
+                        <group string="Governance">
+                            <field name="pmi_priority" widget="badge"/>
+                            <field name="pmi_health" widget="badge"/>
+                            <field name="portfolio_id"/>
+                            <field name="program_id"/>
+                            <field name="initiative_id"/>
+                            <field name="pmi_progress" widget="progressbar"/>
+                            <field name="pmi_planned_progress" widget="progressbar"/>
+                        </group>
+                        <group string="Earned Value Management">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="bac"/>
+                            <field name="pmi_pv"/>
+                            <field name="pmi_ev"/>
+                            <field name="actual_cost"/>
+                            <field name="pmi_cpi"/>
+                            <field name="pmi_spi"/>
+                            <field name="pmi_eac"/>
+                            <field name="pmi_vac"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Scope Statement">
+                            <field name="pmi_scope_in" nolabel="1" colspan="2"/>
+                        </group>
+                        <group string="Out of Scope">
+                            <field name="pmi_scope_out" nolabel="1" colspan="2"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Governance" name="pmi_governance" groups="pmi_project_management.group_pmi_user">
+                    <separator string="Project Charters"/>
+                    <field name="pmi_charter_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="manager_id"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="budget" sum="Total"/>
+                        </list>
+                    </field>
+                    <separator string="Stakeholder Register"/>
+                    <field name="pmi_stakeholder_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="partner_id"/>
+                            <field name="role_id"/>
+                            <field name="influence"/>
+                            <field name="interest"/>
+                            <field name="current_engagement"/>
+                            <field name="desired_engagement"/>
+                        </list>
+                    </field>
+                    <separator string="Assumptions &amp; Constraints Log"/>
+                    <field name="pmi_assumption_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="kind"/>
+                            <field name="knowledge_area"/>
+                            <field name="owner_id"/>
+                            <field name="date_due"/>
+                        </list>
+                    </field>
+                    <separator string="Project Objectives"/>
+                    <field name="pmi_goal_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="name"/>
+                            <field name="measure"/>
+                            <field name="target_value"/>
+                            <field name="actual_value"/>
+                            <field name="achieved" widget="boolean"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Scope &amp; Schedule" name="pmi_scope" groups="pmi_project_management.group_pmi_user">
+                    <separator string="Requirements Traceability"/>
+                    <field name="pmi_requirement_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="req_type"/>
+                            <field name="priority" widget="badge" decoration-danger="priority == '3'" decoration-warning="priority == '2'" decoration-info="priority == '1'" decoration-muted="priority == '0'"/>
+                            <field name="owner_id"/>
+                            <field name="deliverable_id"/>
+                        </list>
+                    </field>
+                    <separator string="Deliverables"/>
+                    <field name="pmi_deliverable_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="phase"/>
+                            <field name="responsible_id"/>
+                            <field name="due_date"/>
+                            <field name="state" widget="badge" decoration-muted="state in ('planned')" decoration-warning="state in ('inprogress')" decoration-info="state in ('delivered')" decoration-success="state in ('accepted')" decoration-danger="state in ('rejected')"/>
+                        </list>
+                    </field>
+                    <separator string="Milestones"/>
+                    <field name="pmi_milestone_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="name"/>
+                            <field name="phase"/>
+                            <field name="date_baseline"/>
+                            <field name="date_planned"/>
+                            <field name="date_actual"/>
+                            <field name="delay_days"/>
+                        </list>
+                    </field>
+                    <separator string="Baselines"/>
+                    <field name="pmi_baseline_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="name"/>
+                            <field name="baseline_date"/>
+                            <field name="planned_start"/>
+                            <field name="planned_end"/>
+                            <field name="bac" sum="Total"/>
+                            <field name="task_count"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Cost &amp; Contracts" name="pmi_cost" groups="pmi_project_management.group_pmi_user">
+                    <separator string="Cost Plan (Budget)"/>
+                    <field name="pmi_budget_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="task_id"/>
+                            <field name="planned_amount" sum="Total"/>
+                            <field name="actual_amount" sum="Total"/>
+                            <field name="variance" sum="Total"/>
+                        </list>
+                    </field>
+                    <separator string="Actual Costs"/>
+                    <field name="pmi_cost_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="date"/>
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="partner_id"/>
+                            <field name="amount" sum="Total"/>
+                        </list>
+                    </field>
+                    <separator string="RFI / RFQ / RFP"/>
+                    <field name="pmi_procurement_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="doc_type"/>
+                            <field name="submission_deadline"/>
+                            <field name="estimated_amount" sum="Total"/>
+                            <field name="state" widget="badge" decoration-muted="state in ('draft')" decoration-info="state in ('published')" decoration-warning="state in ('evaluation')" decoration-success="state in ('awarded')" decoration-danger="state in ('cancel')"/>
+                        </list>
+                    </field>
+                    <separator string="Contracts"/>
+                    <field name="pmi_contract_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="partner_id"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="value" sum="Total"/>
+                        </list>
+                    </field>
+                    <separator string="Payment Certificates"/>
+                    <field name="pmi_payment_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="contract_id"/>
+                            <field name="date"/>
+                            <field name="gross_amount" sum="Total"/>
+                            <field name="retention_amount" sum="Total"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Risks, Issues &amp; Changes" name="pmi_risk" groups="pmi_project_management.group_pmi_user">
+                    <separator string="Risk Register"/>
+                    <field name="pmi_risk_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="kind"/>
+                            <field name="category_id"/>
+                            <field name="probability"/>
+                            <field name="impact"/>
+                        </list>
+                    </field>
+                    <separator string="Issue Log"/>
+                    <field name="pmi_issue_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="issue_type"/>
+                            <field name="priority" widget="badge" decoration-danger="priority == '3'" decoration-warning="priority == '2'" decoration-info="priority == '1'" decoration-muted="priority == '0'"/>
+                            <field name="owner_id"/>
+                            <field name="date_due"/>
+                        </list>
+                    </field>
+                    <separator string="Change Requests (CCB)"/>
+                    <field name="pmi_change_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="change_type"/>
+                            <field name="priority" widget="badge" decoration-danger="priority == '3'" decoration-warning="priority == '2'" decoration-info="priority == '1'" decoration-muted="priority == '0'"/>
+                            <field name="impact_days"/>
+                            <field name="impact_cost" sum="Total"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Team &amp; Quality" name="pmi_team" groups="pmi_project_management.group_pmi_user">
+                    <separator string="Project Team &amp; Resources"/>
+                    <field name="pmi_team_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="employee_id"/>
+                            <field name="role"/>
+                            <field name="allocation" widget="progressbar"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="planned_hours"/>
+                        </list>
+                    </field>
+                    <separator string="Quality Management"/>
+                    <field name="pmi_quality_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="deliverable_id"/>
+                            <field name="check_date"/>
+                            <field name="defects"/>
+                            <field name="inspector_id"/>
+                        </list>
+                    </field>
+                    <separator string="Communication Plan"/>
+                    <field name="pmi_communication_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="name"/>
+                            <field name="frequency"/>
+                            <field name="channel"/>
+                            <field name="owner_id"/>
+                            <field name="next_date"/>
+                        </list>
+                    </field>
+                    <separator string="Meetings &amp; Minutes"/>
+                    <field name="pmi_meeting_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="meeting_type"/>
+                            <field name="date"/>
+                            <field name="chair_id"/>
+                            <field name="state" widget="badge" decoration-info="state in ('planned')" decoration-success="state in ('held')" decoration-muted="state in ('cancel')"/>
+                        </list>
+                    </field>
+                    <separator string="Action Items"/>
+                    <field name="pmi_action_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="meeting_id"/>
+                            <field name="owner_id"/>
+                            <field name="priority" widget="badge" decoration-danger="priority == '3'" decoration-warning="priority == '2'" decoration-info="priority == '1'" decoration-muted="priority == '0'"/>
+                            <field name="due_date"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Control &amp; Closing" name="pmi_control" groups="pmi_project_management.group_pmi_user">
+                    <separator string="Phase Gates"/>
+                    <field name="pmi_gate_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="name"/>
+                            <field name="phase"/>
+                            <field name="planned_date"/>
+                            <field name="decision_date"/>
+                            <field name="approver_id"/>
+                            <field name="ready" widget="boolean"/>
+                        </list>
+                    </field>
+                    <separator string="Status Reports"/>
+                    <field name="pmi_report_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="date"/>
+                            <field name="overall_rag" widget="badge" decoration-danger="overall_rag == 'red'" decoration-warning="overall_rag == 'amber'" decoration-success="overall_rag == 'green'"/>
+                            <field name="progress" widget="progressbar"/>
+                            <field name="cpi"/>
+                        </list>
+                    </field>
+                    <separator string="EVM History"/>
+                    <field name="pmi_snapshot_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="date"/>
+                            <field name="bac" sum="Total"/>
+                            <field name="pv" sum="Total"/>
+                            <field name="ev" sum="Total"/>
+                            <field name="ac" sum="Total"/>
+                            <field name="cpi"/>
+                        </list>
+                    </field>
+                    <separator string="Lessons Learned"/>
+                    <field name="pmi_lesson_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="phase"/>
+                            <field name="knowledge_area"/>
+                            <field name="owner_id"/>
+                        </list>
+                    </field>
+                    <separator string="Closure Reports"/>
+                    <field name="pmi_closure_ids" nolabel="1" context="{'default_project_id': id}">
+                        <list>
+                            <field name="code"/>
+                            <field name="name"/>
+                            <field name="date"/>
+                            <field name="budget" sum="Total"/>
+                            <field name="final_cost" sum="Total"/>
+                            <field name="deliverables_pct" widget="progressbar"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_pmi_project_list" model="ir.ui.view">
+        <field name="name">project.project.pmi.list</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="pmi_phase" widget="badge" optional="show"/>
+                <field name="pmi_health" widget="badge" optional="show" decoration-success="pmi_health == 'green'" decoration-warning="pmi_health == 'amber'" decoration-danger="pmi_health == 'red'"/>
+                <field name="pmi_progress" widget="progressbar" optional="show"/>
+                <field name="bac" optional="show"/>
+                <field name="actual_cost" optional="show"/>
+                <field name="pmi_cpi" optional="hide"/>
+                <field name="pmi_spi" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_pmi_project_search" model="ir.ui.view">
+        <field name="name">project.project.pmi.search</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_project_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="portfolio_id"/>
+                <field name="program_id"/>
+                <separator/>
+                <filter name="pmi_red" string="At Risk (Red)" domain="[('pmi_health', '=', 'red')]"/>
+                <filter name="pmi_amber" string="Watch (Amber)" domain="[('pmi_health', '=', 'amber')]"/>
+                <filter name="pmi_green" string="On Track (Green)" domain="[('pmi_health', '=', 'green')]"/>
+                <group expand="0" string="PMI Group By">
+                    <filter name="g_phase" string="Phase" context="{'group_by': 'pmi_phase'}"/>
+                    <filter name="g_health" string="Health" context="{'group_by': 'pmi_health'}"/>
+                    <filter name="g_portfolio" string="Portfolio" context="{'group_by': 'portfolio_id'}"/>
+                    <filter name="g_program" string="Program" context="{'group_by': 'program_id'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

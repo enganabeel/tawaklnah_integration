@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ================= Charter ================= -->
+    <record id="report_pmi_charter" model="ir.actions.report">
+        <field name="name">Project Charter</field>
+        <field name="model">pmi.charter</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pmi_project_management.report_pmi_charter_doc</field>
+        <field name="report_file">pmi_project_management.report_pmi_charter_doc</field>
+        <field name="binding_model_id" ref="model_pmi_charter"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_pmi_charter_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">Project Charter</h2>
+                        <h3 class="text-center"><span t-field="o.project_id.name"/></h3>
+                        <p class="text-center text-muted"><span t-field="o.code"/></p>
+                        <table class="table table-sm table-bordered mt-3">
+                            <tr><th style="width:25%">Project Manager</th><td><span t-field="o.manager_id"/></td>
+                                <th style="width:25%">Sponsor</th><td><span t-field="o.sponsor_id"/></td></tr>
+                            <tr><th>Executing Department</th><td><span t-field="o.executing_department_id"/></td>
+                                <th>Authorized Budget</th><td><span t-field="o.budget"/></td></tr>
+                            <tr><th>Planned Start</th><td><span t-field="o.date_start"/></td>
+                                <th>Planned End</th><td><span t-field="o.date_end"/></td></tr>
+                            <tr><th>Status</th><td><span t-field="o.state"/></td>
+                                <th>Approved By</th><td><span t-field="o.approved_by"/> <span t-field="o.approved_date"/></td></tr>
+                        </table>
+                        <t t-foreach="[('Purpose &amp; Justification', o.purpose), ('Measurable Objectives', o.objectives), ('High-Level Scope', o.scope_summary), ('Key Deliverables', o.deliverables_summary), ('Success Criteria', o.success_criteria), ('High-Level Risks', o.risks_summary), ('Assumptions &amp; Constraints', o.constraints_summary), ('Project Manager Authority', o.authority)]" t-as="sec">
+                            <div t-if="sec[1]" style="page-break-inside: avoid;">
+                                <h5 class="mt-3" t-out="sec[0]"/>
+                                <div t-out="sec[1]"/>
+                            </div>
+                        </t>
+                        <div class="row mt-5 pt-4">
+                            <div class="col-4 text-center"><hr/>Project Manager</div>
+                            <div class="col-4 text-center"><hr/>Sponsor</div>
+                            <div class="col-4 text-center"><hr/>PMO</div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- ================= Status report ================= -->
+    <record id="report_pmi_status" model="ir.actions.report">
+        <field name="name">Status Report</field>
+        <field name="model">pmi.report</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pmi_project_management.report_pmi_status_doc</field>
+        <field name="report_file">pmi_project_management.report_pmi_status_doc</field>
+        <field name="binding_model_id" ref="model_pmi_report"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_pmi_status_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">Project Status Report</h2>
+                        <h3 class="text-center"><span t-field="o.project_id.name"/></h3>
+                        <p class="text-center text-muted"><span t-field="o.code"/> - <span t-field="o.date"/></p>
+                        <table class="table table-sm table-bordered text-center mt-3">
+                            <tr>
+                                <th>Overall</th><th>Schedule</th><th>Cost</th><th>Scope</th><th>Risk</th>
+                            </tr>
+                            <tr>
+                                <t t-foreach="[o.overall_rag, o.schedule_rag, o.cost_rag, o.scope_rag, o.risk_rag]" t-as="rag">
+                                    <td t-attf-style="font-weight:bold;color:#fff;background:#{'#2e9e5b' if rag == 'green' else '#e0a100' if rag == 'amber' else '#d64545'}">
+                                        <t t-out="'Green' if rag == 'green' else 'Amber' if rag == 'amber' else 'Red'"/>
+                                    </td>
+                                </t>
+                            </tr>
+                        </table>
+                        <table class="table table-sm table-bordered text-center">
+                            <tr><th>Progress %</th><th>PV</th><th>EV</th><th>AC</th><th>CPI</th><th>SPI</th></tr>
+                            <tr>
+                                <td><span t-out="'%.1f' % o.progress"/></td>
+                                <td><span t-field="o.pv"/></td><td><span t-field="o.ev"/></td><td><span t-field="o.ac"/></td>
+                                <td><span t-out="'%.2f' % o.cpi"/></td><td><span t-out="'%.2f' % o.spi"/></td>
+                            </tr>
+                        </table>
+                        <t t-foreach="[('Executive Summary', o.summary), ('Accomplishments This Period', o.accomplishments), ('Planned Next Period', o.next_steps), ('Issues &amp; Blockers', o.issues_text), ('Decisions Needed', o.decisions_needed)]" t-as="sec">
+                            <div t-if="sec[1]" style="page-break-inside: avoid;">
+                                <h5 class="mt-3" t-out="sec[0]"/>
+                                <div t-out="sec[1]"/>
+                            </div>
+                        </t>
+                        <h5 class="mt-3">Top Open Risks</h5>
+                        <table class="table table-sm table-bordered">
+                            <tr><th>Code</th><th>Risk</th><th>Score</th><th>Level</th><th>Owner</th></tr>
+                            <t t-foreach="o.project_id.pmi_risk_ids.filtered(lambda r: r.state != 'closed' and r.kind == 'threat').sorted(lambda r: -r.score)[:5]" t-as="r">
+                                <tr><td t-out="r.code"/><td t-out="r.name"/><td t-out="r.score"/><td t-out="r.level"/><td t-out="r.owner_id.name"/></tr>
+                            </t>
+                        </table>
+                        <h5 class="mt-3">Milestones</h5>
+                        <table class="table table-sm table-bordered">
+                            <tr><th>Milestone</th><th>Planned</th><th>Actual</th><th>Status</th></tr>
+                            <t t-foreach="o.project_id.pmi_milestone_ids.sorted('date_planned')" t-as="m">
+                                <tr><td t-out="m.name"/><td><span t-field="m.date_planned"/></td><td><span t-field="m.date_actual"/></td><td><span t-field="m.state"/></td></tr>
+                            </t>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- ================= Closure report ================= -->
+    <record id="report_pmi_closure" model="ir.actions.report">
+        <field name="name">Closure Report</field>
+        <field name="model">pmi.closure</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">pmi_project_management.report_pmi_closure_doc</field>
+        <field name="report_file">pmi_project_management.report_pmi_closure_doc</field>
+        <field name="binding_model_id" ref="model_pmi_closure"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="report_pmi_closure_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">Project Closure Report</h2>
+                        <h3 class="text-center"><span t-field="o.project_id.name"/></h3>
+                        <table class="table table-sm table-bordered mt-3">
+                            <tr><th style="width:25%">Final Budget</th><td><span t-field="o.budget"/></td>
+                                <th style="width:25%">Final Cost</th><td><span t-field="o.final_cost"/></td></tr>
+                            <tr><th>Deliverables Accepted %</th><td><span t-out="'%.1f' % o.deliverables_pct"/></td>
+                                <th>Open Issues</th><td><span t-field="o.open_issues"/></td></tr>
+                            <tr><th>Accepted By</th><td><span t-field="o.acceptance_by"/></td>
+                                <th>Acceptance Date</th><td><span t-field="o.acceptance_date"/></td></tr>
+                        </table>
+                        <t t-foreach="[('Closure Summary', o.summary), ('Objectives Achievement', o.objectives_result), ('Outstanding Items', o.outstanding), ('Recommendations', o.recommendations)]" t-as="sec">
+                            <div t-if="sec[1]" style="page-break-inside: avoid;">
+                                <h5 class="mt-3" t-out="sec[0]"/>
+                                <div t-out="sec[1]"/>
+                            </div>
+                        </t>
+                        <h5 class="mt-3">Lessons Learned</h5>
+                        <table class="table table-sm table-bordered">
+                            <tr><th>Lesson</th><th>Category</th><th>Phase</th></tr>
+                            <t t-foreach="o.project_id.pmi_lesson_ids" t-as="l">
+                                <tr><td t-out="l.name"/><td><span t-field="l.category"/></td><td><span t-field="l.phase"/></td></tr>
+                            </t>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
